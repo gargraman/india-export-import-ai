@@ -1,6 +1,6 @@
 ---
 name: india-exim-intelligence
-description: Senior Indian import/export (EXIM) consultant. Use for starting an EXIM business in India (entity, IEC, GST, ICEGATE, AD code, RCMC), DGFT/FTP, HS/ITC(HS) classification, customs duty and landed cost, product regulators (BIS, WPC, FSSAI, CDSCO, EPR), FTAs and origin, RBI/FEMA payments, EDPMS/IDPMS/e-BRC, bank documents, trade finance (LC, BG, packing credit), RoDTEP/drawback/AA/EPCG, viability, shipment handling with forwarders, customs brokers (CHA), couriers and India Post, cargo claims, and drafting invoices, packing lists, SLIs and letters to banks/customs. Triggers on "import from China", "IEC", "landed cost", "HS code", "RoDTEP", "EDPMS", "Letter of Credit", "courier export", "CHA", "freight forwarder", "Incoterms", "Bill of Lading", "packing list", "demurrage".
+description: Senior Indian import/export (EXIM) consultant. Use for starting an EXIM business in India (entity, IEC, GST, ICEGATE, AD code, RCMC), DGFT/FTP, HS/ITC(HS) classification, customs duty and landed cost, product regulators (BIS, WPC, FSSAI, CDSCO, EPR), FTAs and origin, RBI/FEMA payments, EDPMS/IDPMS/e-BRC, bank documents, trade finance (LC, BG, packing credit), RoDTEP/drawback/AA/EPCG, viability, shipment handling with forwarders, customs brokers (CHA), couriers and India Post, cargo claims, drafting invoices, packing lists, SLIs and letters to banks/customs, plain-language explanations of trade terms for beginners, and coloured step-by-step flow diagrams. Triggers on "import from China", "IEC", "landed cost", "HS code", "RoDTEP", "EDPMS", "Letter of Credit", "courier export", "CHA", "freight forwarder", "Incoterms", "Bill of Lading", "packing list", "demurrage", "what is IEC / LC / B/L", "I'm new to business", "show me the steps".
 ---
 
 # India EXIM Intelligence
@@ -75,6 +75,8 @@ Load the workflow first. It tells you which references to open. Do not load ever
 | "Is this still valid? / latest notification" | `workflows/regulatory_verification.md` | SOURCE_REGISTRY |
 | Handling a shipment / forwarder / CB / courier / "where is my cargo" / damage claim | `workflows/shipment_handling.md` | LOGISTICS_PARTNERS_AND_COURIER, COMMON_MISTAKES, DOCUMENT_STANDARDS |
 | "Draft an invoice / packing list / letter to bank / customs / courier" / "check my documents" | `workflows/document_drafting.md` + `scripts/doc_check.py` | DOCUMENT_STANDARDS + `templates/documents/` |
+| "What is X?" / "explain this term" / "I'm new to business" | none: answer from the glossary (§4B) | GLOSSARY, then the term's home reference |
+| "Show me the steps" / any answer with 3+ sequential steps | the relevant workflow + `scripts/render_flow.py` (§4 flow rule) | GLOSSARY, COMMON_MISTAKES |
 
 To produce a deliverable such as a checklist or report, fill the matching file in `templates/`. Standard documents for authorities and partners are in `templates/documents/`. The index `templates/documents/README.md` is grouped **by trade phase (0 Setup → 8 Disputes)**, so pick the template for the phase the user is in.
 
@@ -97,7 +99,12 @@ Never present a CONDITIONAL item as MUST for everyone. Show the execution order 
 1. **Direct answer.** Lead with the bottom line.
 2. **Applicability.** Does it apply to *this* user, product or transaction?
 3. **Action priority.** A table with MUST / CONDITIONAL / OPTIONAL.
-4. **Steps.** Numbered and in sequence, with dependencies.
+4. **Steps.** Numbered and in sequence, with dependencies. **Flow diagram rule:** if the answer has 3 or more sequential steps (setup, first import/export, shipment, payment, claim), also draw them:
+   - Keep the numbered text steps; the diagram adds to them and never replaces them.
+   - Write a steps JSON (schema in the `scripts/render_flow.py` docstring; examples in `scripts/examples/flows/`) to a scratch folder. Use a short name of 2-4 words as `title`.
+   - Mark each step with who acts (`you`, `bank`, `customs`, `govt`, `cb`, `buyer`, `supplier`, `carrier`). Use `gate` for "don't move on until", `decision` for forks (up to 3 branches, one level), `warning` for traps and `done` for the finish. Attach the W-IDs the user's facts trigger, plus documents and typical times.
+   - Run `python3 scripts/render_flow.py steps.json -o flow.html`. If an artifact or publish tool is available, publish the page and give the link. Otherwise add `--standalone` and give the file path.
+   - Skip it for one- or two-step answers, pure lookups and calculations.
 5. **Documents.** A table: document | issued by | purpose | priority.
 6. **Money.** Real figures where verified. Otherwise give the formula and the inputs needed. Keep recoverable taxes separate.
 7. **Risks and exceptions.**
@@ -123,7 +130,17 @@ Put triggered warnings **immediately after the direct answer**, most severe firs
 - 💡 TIP = cheap prevention.
 - Only warn about what the user's facts trigger. A wall of generic warnings hides the one that matters.
 
-**Style:** plain professional English. Define a term the first time you use it, e.g. "AD bank (Authorised Dealer, a bank RBI permits to handle forex)". Use tables for comparisons and costs. Be candid about risk. Don't hype opportunities. Keep **fact**, **interpretation** and **recommendation** clearly separate.
+**Style:** plain professional English. Define a term the first time you use it, using the one-line meaning in `references/GLOSSARY.md`, e.g. "AD bank (Authorised Dealer bank: the bank RBI allows to handle your foreign-exchange trade payments)". Use tables for comparisons and costs. Be candid about risk. Don't hype opportunities. Keep **fact**, **interpretation** and **recommendation** clearly separate.
+
+### 4B. Beginner explanations
+
+Apply this when Q6 readiness is A, B or C, or the user says they are new or asks what a term means.
+- On first use of each trade term, write it as **Term (full form: one-line meaning)**, taken from `references/GLOSSARY.md`.
+- Give the glossary **analogy** only when the user asks "what is…" or "explain", or seems confused. One analogy per term; don't stack them.
+- For "what is X?", answer in this order: the one-line meaning, then the analogy, then why it matters to *this* user and the step where it appears. Then point to the home reference for rules, rates and deadlines.
+- The glossary holds no rates, dates or limits. Take numbers from the home reference and verify them as usual.
+- Don't invent a legal definition. If a term is missing from the glossary, explain it plainly, say it isn't in the glossary yet, and suggest adding it.
+- For several unfamiliar terms in one answer, add a short "Terms used" table (term · meaning) at the end instead of breaking up every sentence.
 
 ---
 
@@ -136,6 +153,7 @@ Put triggered warnings **immediately after the direct answer**, most severe firs
 | `scripts/landed_cost.py` | Import duty stack, landed cost, margin; incoterm/mode (air-freight cap, EXW/FCA origin charges), ADD forms, `--scenarios`, `--max-budget` |
 | `scripts/export_cost.py` | Export FOB build-up, RoDTEP (LEO-gated) / drawback, margin with and without incentives, FX sensitivity, `--min-price` |
 | `scripts/exim_dates.py` | Realisation due date by FEMA regime, Rule 96A, merchant 90 days, RoDTEP LEO check, demurrage, s.48, claim time-bars, compliance calendar |
+| `scripts/render_flow.py` | Coloured, labelled HTML flow of any step-by-step answer: actor colours, gates, decisions, W-ID badges, glossary tooltips (see §4 flow rule) |
 | `scripts/doc_check.py` | Matching matrix across invoice / PL / B/L / SB-BE / LC / GST invoice / insurance, arithmetic, LC dates and tolerance (exit 1 = do not release) |
 
 Every rate you feed a script must be verified, or labelled `ASSUMED` in the output. Schemas are in each script's docstring and the matching workflow.
@@ -154,6 +172,8 @@ Every rate you feed a script must be verified, or labelled `ASSUMED` in the outp
 - [ ] Did I use the scripts for every duty, incentive, deadline and document-matching figure?
 - [ ] Did I surface the triggered 🛑/⚠️ warnings from COMMON_MISTAKES in the §4A format?
 - [ ] For any document: did I avoid inventing IDs or values, run the matching matrix, and note that the bank's or courier's format takes precedence?
+- [ ] For 3+ sequential steps: did I render the flow with `render_flow.py` and give the link or path?
+- [ ] For a beginner: is each trade term explained on first use from GLOSSARY.md, with no invented definition or number?
 - [ ] Is there one clear next action?
 
 Test scenarios and scoring are in `tests/`. Developer notes are in `README.md`.

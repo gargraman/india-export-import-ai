@@ -1,0 +1,23 @@
+{"title": "Trading business setup",
+ "subtitle": "Proprietor or company, before the first shipment",
+ "steps": [
+  {"title": "Get PAN and open a current account", "actor": "you", "time": "1-7 days",
+   "detail": "The bank that holds this current account usually becomes your AD bank for forex.",
+   "docs": ["PAN", "Address proof", "Business registration"]},
+  {"title": "Register for GST (GSTIN)", "actor": "govt", "time": "3-7 working days",
+   "detail": "Needed to claim ITC on purchases and to export under LUT.", "docs": ["PAN", "Bank details", "Premises proof"]},
+  {"title": "Apply for IEC on the DGFT portal", "actor": "govt", "time": "Same day to 2 days",
+   "detail": "One IEC per PAN. Update it every year, even if nothing changed.", "docs": ["PAN", "Cancelled cheque"], "warn": ["W-01"]},
+  {"title": "Is the product regulated in India?", "type": "decision",
+   "branches": [
+    {"label": "Yes", "steps": [
+      {"title": "Get the licence or certificate (BIS, FSSAI, WPC...)", "actor": "govt", "time": "Weeks to months", "warn": ["W-05"]}]},
+    {"label": "No", "steps": []}]},
+  {"title": "Register on ICEGATE with a DSC", "actor": "customs", "time": "1-3 days",
+   "detail": "Your login for Shipping Bills, Bills of Entry and duty payment."},
+  {"title": "Register the AD code at each port you will use", "actor": "bank", "time": "2-5 days",
+   "detail": "Your bank issues the AD code letter; it is registered on ICEGATE per port.", "warn": ["W-02"]},
+  {"title": "Exporting? File the LUT for this financial year", "actor": "govt", "time": "Same day", "warn": ["W-04"]},
+  {"title": "Names match on IEC, GSTIN, bank and invoices", "type": "gate", "actor": "you", "warn": ["W-03"]},
+  {"title": "Ready to quote your first deal", "type": "done", "actor": "you"}
+ ]}

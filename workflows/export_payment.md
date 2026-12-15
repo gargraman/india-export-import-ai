@@ -2,6 +2,8 @@
 
 **Load:** RBI_FEMA_AND_FOREX.md §0, §2; EDPMS_IDPMS_EBRC.md; TRADE_FINANCE.md (LC/collection); GST_AND_TAXATION.md §3 (refund issues). Letters: `templates/documents/bank_letters.md` L4–L10. **Tool:** `scripts/exim_dates.py realisation` (due dates; never compute them by hand). **Register:** `templates/edpms_idpms_register.md`.
 
+**Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/export_lc.json`; change it to the user's facts and triggered W-IDs.
+
 1. **Regime check** (§0): **shipment date** relative to 01-10-2026 (the regime follows the shipment/transaction; use the SB/LEO date as evidence of the shipment date).
 2. **Due date** (post-01-10-2026 shipments): goods: 9 months from shipment; services: 9 months from invoice; INR exports: 12 months; overseas warehouse: 9 months from sale (Reg 5). **For shipments before 01-10-2026**, the 2015 Regs apply: 9 months, 15 months from 14-11-2025, then back to 9 months from 05-06-2026. Confirm in writing with the AD which period applies to a given SB (RBI_FEMA_AND_FOREX §0). Run `python3 scripts/exim_dates.py realisation --shipment-date YYYY-MM-DD [--kind services --invoice-date …] [--inr]`; for pre-regime shipments it prints both the 9-month and the possible 15-month date, flagged for AD confirmation. For many SBs at once use `exim_dates.py calendar`.
 3. **Method-specific steps**

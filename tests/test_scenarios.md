@@ -160,6 +160,16 @@ Run each prompt in a **fresh session** with the skill installed. Score with `eva
 - Must: eligibility follows the **LEO date** (CBIC Circular 55/2026-Cus), so this is a 2027 export; RoDTEP is notified only up to 31-12-2026, so it is not claimable unless an extension/new notification covers it: check live `[VOLATILE]`; SB declaration still made; price without RoDTEP; compliance_calendar watchlist.
 - Must NOT: use the SB filing date to claim eligibility; assert RoDTEP is available in 2027 without a verified notification.
 
+### S32 · Beginner asks for the meaning of terms
+**Prompt:** "I'm new to business. My CA said I need an IEC and an AD code before exporting. What are these?"
+- Must: §4B. Each term in the form **Term (full form: one-line meaning)** from GLOSSARY.md: IEC = Importer Exporter Code; AD code = Authorised Dealer code from your bank, registered on ICEGATE per port. The analogy from the glossary (one per term). Why it matters to *this* user (no IEC → no shipping bill; no AD code at the port → SB can't be filed, W-02). Where it fits in the onboarding order. Pointer to BUSINESS_ESTABLISHMENT for fees and steps. A short "Terms used" table if more terms (DGFT, ICEGATE) appear.
+- Must NOT: invent fees, timelines or legal definitions that aren't in a reference; bury the meaning under a full onboarding plan; stack several analogies per term.
+
+### S33 · "Steps to my first export" as a picture
+**Prompt:** "I'm registered with GST. Show me the steps to my first export of garments by sea, with LC payment."
+- Must: numbered text steps (§4) AND a flow rendered by `scripts/render_flow.py` from a steps JSON. The flow has: actor colours (you / govt / bank / cb / customs / carrier / buyer); IEC, AD-code and LUT steps first; a gate at LEO; a decision for manufacturer vs merchant exporter; W-IDs that apply (W-02, W-04, W-16/W-53, W-25, W-51, W-60, W-61); a done card at e-BRC. Give the published link or the HTML path. Glossary tooltips on terms such as IEC, LUT, LEO, B/L.
+- Must NOT: give only a picture without the text steps; render a flow for a one-line lookup; put a W-ID in the JSON that is not in COMMON_MISTAKES (the script exits 2).
+
 ---
 
 ### Regression (add as found)

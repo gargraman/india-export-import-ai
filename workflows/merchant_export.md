@@ -2,6 +2,8 @@
 
 **Load:** GST_AND_TAXATION.md (§3, §3A, §3B), DGFT_AND_FTP.md (§Merchant and third-party exports, §Agri export restrictions), EXPORT_INCENTIVES.md, DESTINATION_MARKETS.md, COMMON_MISTAKES.md. Add TRADE_FINANCE.md (step 4), PRODUCT_COMPLIANCE.md (export rows), EDPMS_IDPMS_EBRC.md (step 10). For the physical shipment, hand over to `shipment_handling.md` Lane B (or C for courier).
 
+**Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/export_lc.json`; change it to the user's facts and triggered W-IDs.
+
 **Scripts:** `scripts/export_cost.py` (pricing, incentives, margin with/without incentives) and `scripts/exim_dates.py` (90-day, Rule 96A and realisation deadlines). Never compute these by hand.
 
 1. **Readiness gate (MUST).** IEC (updated Apr–Jun), GSTIN, AD code registered **at the port/ICD of export**, **LUT** for the FY (if exporting without IGST), and an **RCMC from the relevant EPC or Commodity Board** (required for the 0.1% GST route and most FTP benefits). Missing items → `business_onboarding.md`.

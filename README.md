@@ -23,7 +23,9 @@ templates/*.md      ← deliverable skeletons (checklists, reports, costing shee
 templates/documents/ ← fill-in drafts for third parties, indexed by trade phase 0–8 in its README:
                        invoices, POs, LC data sheets, bill of exchange, CoO/CAROTAR sheets, PSI order,
                        VGM, high-seas sale, DO/LOI, bank letters (L1–L10), customs letters (C1–C9), claim notices
-scripts/            ← deterministic code: landed_cost, export_cost, exim_dates, doc_check, check_freshness
+references/GLOSSARY.md ← plain-language meaning + analogy for ~140 trade terms (beginner layer)
+scripts/            ← deterministic code: landed_cost, export_cost, exim_dates, doc_check, render_flow, check_freshness
+scripts/examples/flows/ ← steps JSON samples for render_flow (onboarding, sea import, LC export)
 scripts/schema/     ← shared shipment JSON (doc_check input; same facts feed the documents)
 tests/              ← scenarios + scoring rubric (LLM-judged) + unit tests for scripts
 ```
@@ -35,7 +37,9 @@ How the layers are meant to work:
 3. **Facts carry freshness metadata.** Volatile facts are tagged `[VOLATILE]` and have a `Last verified: YYYY-MM-DD`. SKILL.md tells Claude to re-verify them live before calling them current.
 4. **Arithmetic happens in code, never in the LLM.** `landed_cost.py` (import duty stack), `export_cost.py` (export margin and incentives), `exim_dates.py` (regime-aware deadlines) and `doc_check.py` (cross-document matching) are stdlib-only, Decimal/`datetime` based and unit-tested.
 5. **Proactive warnings.** `references/COMMON_MISTAKES.md` is a catalogue of stable IDs (W-01…W-74), each with Trigger / Mistake / Consequence / Prevention. Every answer scans it against the user's facts and shows up to 5 bold callouts (🛑 STOP / ⚠️ WARNING / 💡 TIP) using the format in SKILL.md §4A. Add a new mistake as a new W-ID; never renumber.
-6. **No fake official forms.** Government/bank-prescribed forms (BE, SB, EDF, Form A1/A2, BL) are never reproduced. The document templates produce *data sheets* and *covering letters* that feed the official portal or form (`references/DOCUMENT_STANDARDS.md`).
+6. **Beginner layer.** `references/GLOSSARY.md` gives each term a full form, a one-line meaning, an everyday analogy and a link to its home reference. It deliberately holds **no rates, dates or limits** (those stay in the home reference), so it rarely goes stale. SKILL.md §4B tells Claude to explain terms on first use for new users and to give the analogy on request.
+7. **Pictures for procedures.** Any answer with 3+ sequential steps is also emitted as a steps JSON and rendered by `render_flow.py` into one self-contained HTML page. Colour shows who acts (you / bank / customs / govt / broker / buyer / supplier / carrier), shape shows the kind of step (gate, decision fork, trap, finish), and badges link to W-IDs. Glossary terms show their meaning on tap/hover. The page follows the artifact contract (tokens, light/dark, phone width, escaped input), so it can be published as-is.
+8. **No fake official forms.** Government/bank-prescribed forms (BE, SB, EDF, Form A1/A2, BL) are never reproduced. The document templates produce *data sheets* and *covering letters* that feed the official portal or form (`references/DOCUMENT_STANDARDS.md`).
 
 ## Tag conventions (used in references)
 
@@ -57,6 +61,7 @@ python3 scripts/landed_cost.py scripts/examples/air_spares.json             # ai
 python3 scripts/export_cost.py scripts/examples/export_cif_engineering.json --min-price 10
 python3 scripts/exim_dates.py realisation --shipment-date 2026-03-10        # regime-aware due date
 python3 scripts/doc_check.py scripts/examples/shipment_with_errors.json     # exits 1: planted mismatches
+python3 scripts/render_flow.py scripts/examples/flows/export_lc.json -o /tmp/flow.html --standalone  # coloured flow
 ```
 
 **When a regulation changes:**
@@ -65,6 +70,7 @@ python3 scripts/doc_check.py scripts/examples/shipment_with_errors.json     # ex
 2. Add a row to `references/SOURCE_REGISTRY.md`, and mark the old instrument `SUPERSEDED`.
 3. Log the change in `templates/regulatory_change_log.md` (that file is also the live log).
 4. If behaviour changes, add or adjust a scenario in `tests/test_scenarios.md`.
+5. New term in the references? Add one row to `references/GLOSSARY.md` (5 columns, no numbers in the meaning). `tests/test_glossary.py` checks the format and links.
 
 **Upcoming dates on the watchlist** (as of 2026-12-15) are tracked in `references/SOURCE_REGISTRY.md §Time-critical watchlist`.
 

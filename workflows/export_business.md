@@ -2,6 +2,8 @@
 
 **Load:** DGFT_AND_FTP.md, EXPORT_INCENTIVES.md, GST_AND_TAXATION.md, PRODUCT_COMPLIANCE.md (export rows: SCOMET, APEDA/MPEDA, commodity boards, EIC), COMMON_MISTAKES.md. Add TRADE_FINANCE.md (step 4), TRADE_AGREEMENTS.md + DESTINATION_MARKETS.md (step 3), LOGISTICS_PARTNERS_AND_COURIER.md (booking/courier). For the physical shipment, hand over to `shipment_handling.md` Lane B (or C for courier).
 
+**Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/export_lc.json`; change it to the user's facts and triggered W-IDs.
+
 0. **Manufacturer or merchant?** If you buy from a domestic manufacturer and export, run `merchant_export.md` alongside this workflow (0.1% GST route, 90-day limit).
 1. **Readiness gate.** Need IEC, GSTIN, AD code registered **at the port of export**, and LUT (if exporting without IGST). RCMC if claiming FTP benefits.
 2. **Export policy check.** ITC(HS) Schedule II: Free/Restricted/Prohibited/STE; SCOMET; product-board registration (APEDA scheduled products, MPEDA for marine); mandatory pre-shipment inspection (EIC) where notified.

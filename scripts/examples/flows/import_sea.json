@@ -1,0 +1,19 @@
+{"title": "Sea import clearance",
+ "subtitle": "FCL from supplier to your warehouse, duty paid",
+ "steps": [
+  {"title": "Agree PI with named Incoterm and specs", "actor": "supplier", "warn": ["W-13", "W-14"],
+   "docs": ["Proforma invoice"]},
+  {"title": "Pay advance through your AD bank only", "actor": "bank", "warn": ["W-11", "W-12"],
+   "detail": "Verify bank details by phone, never from an email.", "docs": ["Form A1 / payment request", "PI"]},
+  {"title": "Supplier ships and sends the document set", "actor": "carrier", "time": "Transit 2-6 weeks",
+   "docs": ["Commercial invoice", "Packing list", "B/L", "CoO"]},
+  {"title": "Check HS code, duty and any QCO / SIMS needs", "actor": "cb", "warn": ["W-07", "W-32"]},
+  {"title": "File the Bill of Entry before the ship arrives", "actor": "cb", "time": "Before IGM / arrival", "warn": ["W-23"]},
+  {"title": "Assessment and duty payment on ICEGATE", "actor": "customs", "warn": ["W-31"],
+   "detail": "Pay BCD, SWS and IGST online. Attend the examination if one is ordered."},
+  {"title": "Out of charge (OOC) given", "type": "gate", "actor": "customs"},
+  {"title": "Pay the shipping line, collect the DO, move the container", "actor": "carrier", "time": "1-3 days",
+   "detail": "Watch the free days. After that demurrage and detention add up every day.", "warn": ["W-28", "W-29"]},
+  {"title": "Uncleared goods can be auctioned after the custodian's deadline", "type": "warning", "actor": "customs", "warn": ["W-37"]},
+  {"title": "Goods in your warehouse, ITC on the IGST claimed", "type": "done", "actor": "you", "warn": ["W-58"]}
+ ]}

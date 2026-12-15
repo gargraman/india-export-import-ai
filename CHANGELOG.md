@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 — 2026-12-15 (beginner layer: glossary + coloured flow diagrams)
+- **Glossary:** new `references/GLOSSARY.md`. Each trade term and abbreviation gets a full form, a one-line plain meaning, an everyday analogy and a "where used" link to its home reference. Grouped in 9 categories, plus an "easily confused pairs" table (e-BRC vs FIRC vs IRM, demurrage vs detention, D/P vs D/A, FOB vs FCA…). It deliberately holds no rates, dates or limits.
+- **Flow diagrams:** new `scripts/render_flow.py` (stdlib only). It turns a steps JSON into a self-contained, interactive HTML flow:
+  - colour by who acts;
+  - gate, decision (up to 3 branches), trap and finish shapes;
+  - step numbers, time, documents and W-ID badges, with titles taken from COMMON_MISTAKES;
+  - glossary tooltips, actor focus via the legend, expand/collapse;
+  - light/dark and phone-width aware; every input string is escaped.
+  - Examples in `scripts/examples/flows/`.
+- **Router:** SKILL.md §4 flow diagram rule: answers with 3+ sequential steps also get a rendered flow, published as an artifact when possible. New §4B Beginner explanations: a glossary one-liner on first use, the analogy on request, no invented definitions. New routing rows, §5 scripts row, two self-check items and wider description triggers. 7 step-based workflows point to the renderer.
+- **Tests:** `tests/test_render_flow.py`, `tests/test_glossary.py`; scenarios S32 (beginner terms) and S33 (first export as a flow).
+
 ## 1.2.0 — 2026-12-15 (expert gap review: exporter coverage, scripts, phase templates)
 - **Corrections:** CVR air-freight cap (20% of FOB) and EXW/FCA origin charges in AV; transhipment-within-India exclusion and no 1% landing charge (91/2017-Cus (NT)); separate CBIC import/export exchange rates; ADD in all three forms (% of AV or landed value, FC per unit, reference price); s.114A/s.114AA apply both ways; FCA (not FOB) for containers and CIF/CIP for exporters on D/P/D/A; Rule 96A 3-month LUT deadline; RoDTEP eligibility by **LEO date** (Circ. 55/2026-Cus); EPM trade-notice citation marked UNVERIFIED; courier RTO notification marked UNVERIFIED; realisation regime keyed to the shipment date.
 - **New content:** `workflows/merchant_export.md` (0.1% GST route, 90 days, third-party exports); `references/DESTINATION_MARKETS.md` (US FDA and tariffs, EU REACH/CE/CBAM/EUDR, UK, GCC, sanctions); high-seas and bond-to-bond sales; returned/rejected/uncleared goods (s.48, s.74, 45/2017 as amended by 08/2026); e-invoice and e-way bill; SIMS/NFMIMS/CIMS/PIMS (CHIMS discontinued); BEE; agri export bans; PA-CB (₹25 lakh); exporter-side fraud (fake LC/MT760); AA/EPCG default liability; e-scrip usage. COMMON_MISTAKES W-06, W-07, W-08, W-09, W-16, W-17, W-29, W-37, W-38, W-60, W-74.

@@ -1,6 +1,8 @@
 # Workflow: Handling a shipment end-to-end (import / export / courier)
 
 **Load:** LOGISTICS_PARTNERS_AND_COURIER.md, COMMON_MISTAKES.md, DOCUMENT_STANDARDS.md, SHIPPING_AND_LOGISTICS.md. Add EDPMS_IDPMS_EBRC.md for close-out.
+
+**Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/import_sea.json`; change it to the user's facts and triggered W-IDs.
 **Tools:** `scripts/doc_check.py` (matching matrix on the document set, gates A7/B4/B8) and `scripts/exim_dates.py` (free days/demurrage, s.48, claim time-bars, Rule 96A, realisation). Templates by phase: `templates/documents/README.md`.
 **Rule:** at every stage, list the **triggered warnings** from COMMON_MISTAKES.md in the SKILL.md §4A format. Don't wait for the user to ask.
 

@@ -1,6 +1,8 @@
 # Workflow: Business onboarding (zero → first shipment)
 
 **Load:** references/BUSINESS_ESTABLISHMENT.md, SOURCE_REGISTRY.md. Add BANKING_DOCUMENTATION.md for Phase 4 and PRODUCT_COMPLIANCE.md for Phase 3.
+
+**Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/onboarding.json`; change it to the user's facts and triggered W-IDs.
 **Output template:** templates/onboarding_checklist.md. Data to collect before filing: `templates/documents/registration_data_prep_sheet.md`. Recurring dates: `templates/compliance_calendar.md` (`scripts/exim_dates.py compliance --fy YYYY`).
 
 ## Step 0 — Discovery (if not already known)
