@@ -1,0 +1,17 @@
+{
+  "_comment": "ILLUSTRATIVE ONLY. Rates are placeholders, not verified tariff data. Verify BCD/SWS/IGST for the actual 8-digit tariff item and BE date before use.",
+  "currency": "USD",
+  "fob": 12000,
+  "freight": 700,
+  "insurance": null,
+  "customs_fx": 85.00,
+  "bank_fx": 85.60,
+  "quantity": 60,
+  "rates": {"bcd": 10, "sws": 10, "aidc": 0, "igst": 18, "cess": 0},
+  "add": {"mode": "percent", "value": 0},
+  "local_costs_inr": {"cb_fees": 7500, "port_cfs": 18000, "inland": 9000, "warehousing": 0, "bank_charges": 2500, "other": 0},
+  "working_capital": {"annual_rate_pct": 12, "days": 75},
+  "itc_eligible": true,
+  "selling_price_per_unit_inr": 26000,
+  "sources": {}
+}

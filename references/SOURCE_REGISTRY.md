@@ -1,0 +1,106 @@
+# SOURCE REGISTRY
+
+The single list of authoritative sources and of the regulatory instruments the skill relies on. Every other reference links here and does not repeat URLs or instrument metadata.
+
+## Source priority
+
+| Tier | Type | Can it decide a legal question? |
+|---|---|---|
+| 1 | Acts, Rules, Regulations, Gazette notifications, government orders | Yes |
+| 2 | Official procedures, circulars, tariff databases, regulator FAQs (DGFT HBP, CBIC circulars, RBI FAQs) | Yes, unless Tier 1 says otherwise |
+| 3 | Official bank SOPs, customer guides, bank forms | Only for *that bank's* process |
+| 4 | Big-4/law-firm alerts, industry bodies, trade press | Explains things; **never the sole evidence** for a legal conclusion |
+
+A lower tier never overrides a higher one. If a Tier-4 summary and the Tier-1 text conflict, the text wins, and you should tell the user about the conflict.
+
+## Official portals
+
+| Institution | URL | Use for |
+|---|---|---|
+| DGFT | https://dgft.gov.in/ | IEC, FTP, HBP, ITC(HS) policy, authorisations, RoDTEP, e-BRC |
+| DGFT notifications | https://content.dgft.gov.in/ | Notifications, public notices, trade notices |
+| CBIC | https://www.cbic.gov.in/ | Customs Act/Tariff, duty notifications, circulars, exchange rates, drawback schedule |
+| ICEGATE | https://www.icegate.gov.in/ | Customs e-filing, AD code registration, BE/SB status, duty payment |
+| RBI | https://www.rbi.org.in/ | FEMA regulations, notifications, A.P. (DIR) circulars, FAQs |
+| RBI FEMA notifications | https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx | FEMA regulation texts |
+| MCA | https://www.mca.gov.in/ | Company/LLP incorporation (SPICe+, FiLLiP) |
+| GST | https://www.gst.gov.in/ | GST registration, LUT (RFD-11), refunds |
+| Gazette of India | https://egazette.gov.in/ | Tier-1 confirmation of any notification |
+| Commerce Ministry | https://www.commerce.gov.in/ | FTA texts and factsheets, trade policy |
+| India Trade Connect | https://www.trade.gov.in/ | FTA tariff lookup, export guidance |
+| Indian Trade Portal | https://www.indiantradeportal.in/ | Partner-country tariffs, SPS/TBT |
+| BIS | https://www.bis.gov.in/ | QCOs, ISI/CRS registration |
+| CRS (BIS) | https://www.crsbis.in/ | Electronics compulsory registration |
+| WPC / Saral Sanchar | https://saralsanchar.gov.in/ | ETA for wireless equipment |
+| FSSAI | https://www.fssai.gov.in/ | Food import licences, FICS |
+| CDSCO | https://cdsco.gov.in/ | Drugs, cosmetics, medical devices |
+| CPCB | https://cpcb.nic.in/ | EPR (e-waste, plastic, battery) |
+| MoEFCC | https://moef.gov.in/ | Hazardous and other wastes (used goods) |
+| APEDA | https://apeda.gov.in/ | Agri export RCMC, organic, scheduled products |
+| MPEDA | https://mpeda.gov.in/ | Marine export registration |
+| DGTR | https://dgtr.gov.in/ | Anti-dumping, CVD and safeguard investigations |
+| ECGC | https://www.ecgc.in/ | Export credit insurance, buyer risk |
+| Udyam | https://udyamregistration.gov.in/ | MSME registration |
+| MSME Ministry | https://msme.gov.in/ | MSME schemes |
+| Legal Metrology (DoCA) | https://consumeraffairs.nic.in/ | Packaged Commodities Rules |
+| FIEO | https://www.fieo.org/ | RCMC (multi-product), export guidance |
+
+**Country customs (for export market access):** US CBP https://www.cbp.gov/ · USITC HTS https://hts.usitc.gov/ · EU TARIC https://ec.europa.eu/taxation_customs/dds2/taric/ · EU Access2Markets https://trade.ec.europa.eu/access-to-markets/ · UK Trade Tariff https://www.trade-tariff.service.gov.uk/ · UAE https://www.u.ae/ (federal customs: ICP) · China GACC http://english.customs.gov.cn/ · Australia ABF https://www.abf.gov.au/ · Japan Customs https://www.customs.go.jp/english/ · Singapore Customs https://www.customs.gov.sg/
+
+## Instrument register
+
+Each row records: Title | Authority | Number | Published | Effective | Status | Supersedes | URL | Last verified.
+
+| Title | Authority | No. | Published | Effective | Status | Supersedes | URL | Last verified |
+|---|---|---|---|---|---|---|---|---|
+| Foreign Trade (Development & Regulation) Act | Parliament | 22 of 1992 | 1992 | 1992 (amended) | CURRENT | — | https://dgft.gov.in/ | 2026-12-15 |
+| Foreign Trade Policy 2023 | DGFT | Notif. 01/2023 | 31-03-2023 | 01-04-2023, no sunset date | CURRENT (amended from time to time) | FTP 2015-20 | https://content.dgft.gov.in/ | 2026-12-15 |
+| Handbook of Procedures 2023 | DGFT | PN 01/2023 | 31-03-2023 | 01-04-2023 | CURRENT (amended) | HBP 2015-20 | https://content.dgft.gov.in/ | 2026-12-15 |
+| Customs Act | Parliament | 52 of 1962 | — | — | CURRENT | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Customs Tariff Act | Parliament | 51 of 1975 | — | — | CURRENT (First Schedule amended by each Finance Act) | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Customs Valuation (Determination of Value of Imported Goods) Rules | CBIC | 2007 | — | 10-10-2007 | CURRENT | 1988 Rules | https://www.cbic.gov.in/ | 2026-12-15 |
+| CAROTAR (Customs Administration of Rules of Origin under Trade Agreements) Rules | CBIC | Notif. 81/2020-Cus (NT) | 21-08-2020 | 21-09-2020 | CURRENT | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| FEMA | Parliament | 42 of 1999 | — | 01-06-2000 | CURRENT | FERA 1973 | https://www.rbi.org.in/ | 2026-12-15 |
+| **FEM (Export and Import of Goods and Services) Regulations, 2026** | RBI | FEMA 23(R)/2026-RB | 13-01-2026 (posted 16-01-2026) | **01-10-2026** | **CURRENT** | FEMA 23(R)/2015-RB; Master Direction – Export of Goods & Services; Master Direction – Import of Goods & Services | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13277&Mode=0 | 2026-12-15 |
+| FEM (Export and Import of Goods and Services) (Amendment) Regulations, 2026 | RBI | FEMA 23(R)/(1)/2026-RB | 22-09-2026 (gazetted 24-09-2026) | 01-10-2026 | CURRENT. Substituted "fifteen months" → **nine months** and "eighteen months" → **twelve months** (INR) in Reg 5(1) before commencement | — (amends FEMA 23(R)/2026-RB) | https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx?Id=13714 | 2026-12-15 (RBI text read) |
+| FEM (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026 | RBI | FEMA 23(R)/(2)/2026-RB | 11-2026 (listed 03-11-2026) | 01-10-2026 | CURRENT. Inserts "resident individual" (Reg 2(1)(da)), Reg 3(2)(a)/(b) on services EDF; Reg 18(1)(d): IDPMS for service imports by persons other than resident individuals | — | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13277&Mode=0 | 2026-12-15 (exact date of notification: confirm on rbi.org.in) |
+| FEM (Export of Goods & Services) Regulations, 2015 | RBI | FEMA 23(R)/2015-RB | 12-01-2016 | — | **SUPERSEDED** 01-10-2026 (saving clause for acts done before that date) | — | rbi.org.in | 2026-12-15 |
+| Master Direction – Export of Goods and Services | RBI | — | 2016 (updated) | — | **SUPERSEDED** 01-10-2026 | — | rbi.org.in | 2026-12-15 |
+| Master Direction – Import of Goods and Services | RBI | — | 2016 (updated) | — | **SUPERSEDED** 01-10-2026 | — | rbi.org.in | 2026-12-15 |
+| FEM (Export of Goods & Services) (Second Amendment) Regulations, 2025 | RBI | FEMA 23(R)/(7)/2025-RB | 13-11-2025 (gazetted 14-11-2025) | Amended 2015 Regs: realisation (Reg 9) 9→**15 months**; shipment against advance (Reg 15) 1→**3 years**. **No shipment window in the text** | 15-month part **REVERSED** by FEMA 23(R)/(8)/2026; 3-year part stayed until the 2015 Regs were superseded 01-10-2026 | — | https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx?Id=12923 | 2026-12-15 (RBI text read) |
+| FEM (Export of Goods & Services) (First Amendment) Regulations, 2026 | RBI | FEMA 23(R)/(8)/2026-RB | 05-06-2026 | Reg 9(1), 9(2)(a) of 2015 Regs: "fifteen months" → **"nine months"** | AMENDED → SUPERSEDED with the 2015 Regs on 01-10-2026 | — | https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx?Id=13467 | 2026-12-15 (RBI text read) |
+| RBI (Trade Relief Measures) Directions, 2025 | RBI (under Banking Regulation Act ss.21, 35A, 56) | RBI/2025-26/96 DOR.STR.REC.60/21.04.048/2025-26 | 14-11-2025 | Lender relief: optional moratorium on loans due 01-09-2025 to 31-12-2025; export credit up to 450 days for credit disbursed to 31-03-2026. Only for borrowers in the Annex I sectors (HS chapters 03, 29, 38, 39, 40, 42, 57, 61–64, 68, 71, 73, 76, 84, 85, 87, 90, 94) with export credit outstanding and Standard status on 31-08-2025. **At the lender's discretion.** Not a FEMA instrument | CURRENT (time-bound) | — | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12921&Mode=0 (Tier 1; no FEMA/realisation provision) | 2026-12-15 (RBI text read) |
+| Carriage of Goods by Sea Act, 2025 | Parliament | Act 19 of 2025 | 08-08-2025 (assent) | 10-09-2025 (S.O. 4082(E) dt 08-09-2025; commencement seen only in secondary sources quoting India Code) | CURRENT | Indian Carriage of Goods by Sea Act, 1925 (repealed by s.12(1)) | https://egazette.gov.in/WriteReadData/2025/265333.pdf | 2026-12-15 (Gazette text read) |
+| Health Security se National Security Cess Act, 2025 | Parliament | Act 35 of 2025 | 15-12-2025 (assent) | 01-02-2026 (S.O. 6153(E), secondary) | CURRENT. Cess on machines/processes for manufacturing pan masala (2106 90 20) and other Schedule I goods, by rated capacity | — | https://egazette.gov.in/WriteReadData/2025/268562.pdf | 2026-12-15 (Gazette text read) |
+| Notif. 03/2025-Compensation Cess (Rate) | Dept of Revenue | 03/2025-CC(Rate) | 31-12-2025 | 01-02-2026 | CURRENT. Compensation cess on tobacco/pan masala set to **Nil** | amends 1/2017-CC(Rate) | https://taxinformation.cbic.gov.in/content/pdf/tax_repository/gst/notifications/03-2025-CompensationCess-Rate-Eng.pdf | 2026-12-15 (text read) |
+| Courier Imports and Exports (Electronic Declaration and Processing) Regulations, 2010 | CBIC | Notif. 36/2010-Cus (NT), as amended | 2010 | — | CURRENT. Amended by Notif. 33/2026-Cus (NT) (G.S.R. 234(E)) from 01-04-2026: ₹10 lakh commercial export cap omitted; 15-day RTO rule added. Companion: Notif. 34/2026-Cus (NT), Circular 17/2026-Customs (31-03-2026) | — | https://courier.cbic.gov.in/ ; https://www.pib.gov.in/PressReleasePage.aspx?PRID=2247313 | 2026-12-15 (notification text read) |
+| FEM (Borrowing and Lending) Regulations, 2018 (trade credit) | RBI | FEMA 3(R)/2018-RB | 2018 | — | CURRENT. Amended by FEMA 3(R)(4)/2025-RB (06-10-2025: AD may lend INR to residents of Bhutan/Nepal/Sri Lanka for cross-border trade, Reg 7A(iv)) and FEMA 3(R)(5)/2026-RB (09-02-2026: Reg 2 substituted; trade credit = "credit extended by the overseas supplier or financial institution for permissible imports into India"). Schedule I tenor/cost ceiling: check the current text `[VOLATILE]` | — | https://www.rbi.org.in/Scripts/BS_FemaNotifications.aspx?Id=13306 | 2026-12-15 (headline read) |
+| CGST Act / IGST Act | Parliament | 12 & 13 of 2017 | — | 01-07-2017 | CURRENT | — | https://www.gst.gov.in/ | 2026-12-15 |
+| GST rate rationalisation ("GST 2.0", 56th Council) | GST Council / CBIC | Rate notifications Sept 2025 | 09-2025 | 22-09-2025 | CURRENT. Slabs 5% / 18% / 40% (+3% bullion); compensation cess removed for most goods (22-09-2025), and nil for tobacco/pan masala from 01-02-2026 `[VOLATILE]` | Earlier 5/12/18/28 structure | https://www.cbic.gov.in/ | 2026-12-15 |
+| RoDTEP Scheme continuation | DGFT | Notif. 41/2026-27 (on dgft.gov.in; S.O. number blank in the DGFT copy, "S.O. 5435(E)" only in secondary sources) | 30-09-2026 | to **31-12-2026** | CURRENT. **Expiry imminent** | Notif. 74/2025-26 (to 30-09-2026) | https://www.dgft.gov.in/CP/?opt=rodtep | 2026-12-15 |
+| Interest Equalisation Scheme | DGFT/RBI | RBI circular 09-10-2024 | — | ended 31-12-2024 | **EXPIRED**; consolidated into the Export Promotion Mission | — | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12738 | 2026-12-15 |
+| Export Promotion Mission (EPM) | Cabinet / DGFT | Cabinet approval 12-11-2025; DGFT Trade Notice 20/2025-26 (02-01-2026) | 12-11-2025 | FY2025-26 to 2030-31 | CURRENT. ₹25,060 crore outlay; Niryat Protsahan interest subvention 2.75% p.a. for MSMEs (cap ₹50 lakh/yr; positive HSN list; pilot via RBI) `[VOLATILE]` | IES, MAI (consolidated) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189381 | 2026-12-15 |
+| India–UAE CEPA | MoC&I | — | 18-02-2022 | 01-05-2022 | CURRENT | — | commerce.gov.in | 2026-12-15 |
+| India–Australia ECTA | MoC&I | — | 02-04-2022 | 29-12-2022 | CURRENT | — | commerce.gov.in | 2026-12-15 |
+| India–EFTA TEPA | MoC&I | — | 10-03-2024 | 01-10-2025 | CURRENT | — | https://www.efta.int/trade-relations/free-trade-network/india | 2026-12-15 |
+| India–Oman CEPA | MoC&I | — | 18-12-2025 | 01-06-2026 | CURRENT | — | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2268595 | 2026-12-15 |
+| India–UK CETA | MoC&I | — | 24-07-2025 | 15-07-2026 | CURRENT | — | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2274280 ; https://www.business.gov.uk/campaign/alive-with-opportunity/the-uk-india-trade-deal/ | 2026-12-15 |
+| India–New Zealand FTA | MoC&I | — | 27-04-2026 | 20-10-2026 | CURRENT (Customs Notif. 32/2026-Cus per secondary listing) | — | https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-india-free-trade-agreement | 2026-12-15 |
+| India–EU FTA | MoC&I / EU | — | Signing scheduled 16-12-2026 | Not in force; Council approved signature + provisional application (date depends on both sides' procedures) | **UPCOMING** | — | Consilium press release 09-12-2026 (blocked to automated fetch; seen via search snippet) | 2026-12-15 |
+
+## Time-critical watchlist (re-check on every relevant answer)
+
+| Item | Date | What to check |
+|---|---|---|
+| RoDTEP validity | **31-12-2026** | Has DGFT notified a further extension or new rates for 2027? If not, don't promise RoDTEP for shipments after 31-12-2026. |
+| India–EU FTA | Signing 16-12-2026; provisional application/entry into force date not fixed | No preferential duty until a CBIC tariff notification exists |
+| FEMA 2026 regime | In force since 01-10-2026 | Transactions straddling the date: Reg 20, the saving clause, and the Nov 2025 trade-relief extension (→ RBI_FEMA_AND_FOREX.md §0) |
+| Union Budget | ~01-02 each year | BCD/SWS/AIDC changes from Budget day or a notified date; re-verify every duty rate quoted |
+| IEC annual update | 01-04 to 30-06 every year | An IEC not updated in that window is deactivated |
+| Drawback AIR schedule | Usually revised by CBIC late in the year | Use the schedule applicable on the shipping bill date |
+| Customs exchange rate | Notified by CBIC, normally twice a month | Use the rate in force on the BE/SB date |
+| HS 2028 nomenclature | 01-01-2028 | WCO HS 2028 edition → Indian tariff/ITC(HS) re-alignment; RoDTEP lines and FTA PSRs remap |
+
+## How to verify a fact live (procedure)
+
+→ `workflows/regulatory_verification.md`
