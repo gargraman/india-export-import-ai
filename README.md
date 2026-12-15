@@ -13,6 +13,21 @@ mkdir -p .claude/skills && ln -s "$(pwd)/india-exim-intelligence" .claude/skills
 
 Restart Claude Code. Then ask something like *"I want to import networking switches from China, where do I start?"*.
 
+## What it helps with
+
+For Indian traders, first-time exporters and importers, MSMEs, merchant exporters, CAs and customs brokers.
+
+| Area | Typical questions |
+|---|---|
+| Starting an import/export business | how to get an IEC code, GST registration for export, AD code registration on ICEGATE, RCMC, LUT filing, which business structure |
+| Importing into India | import from China / UAE / USA to India, customs duty calculator, landed cost, HS code and BCD/IGST rates, BIS / QCO / WPC / FSSAI licence, Bill of Entry, demurrage |
+| Exporting from India | how to start an export business, export pricing and FOB costing, RoDTEP and duty drawback, merchant export at 0.1% GST, Shipping Bill and LEO, export to USA / EU / UAE, FTA and certificate of origin |
+| Payments and banking | letter of credit (LC) checks, D/P vs D/A, advance payment to a supplier, EDPMS / IDPMS, e-BRC, export realisation deadline under RBI FEMA |
+| Shipping and documents | Incoterms (FOB, CIF, EXW, DDP), commercial invoice and packing list templates, bill of lading, freight forwarder and CHA, courier export, cargo insurance claims |
+| Beginners | plain-language glossary of trade terms with analogies, and coloured step-by-step flow diagrams of each process |
+
+**Keywords:** India import export, EXIM, foreign trade policy, DGFT, CBIC, ICEGATE, customs clearance, HS code, landed cost, IEC, GST, RBI, FEMA, LC, trade finance, RoDTEP, Incoterms, export documentation, MSME exporter, Claude skill, AI trade consultant.
+
 ## Design
 
 ```
