@@ -6,6 +6,7 @@ USAGE
     python3 scripts/check_freshness.py              # default: stale if Last verified > 90 days
     python3 scripts/check_freshness.py --days 30
     python3 scripts/check_freshness.py --today 2027-01-05   # simulate a date
+    python3 scripts/check_freshness.py --root PATH          # lint another copy of the skill
 
 CHECKS
   1. Stale verification dates: any YYYY-MM-DD in a 'Last verified' column/line older than --days.
@@ -31,21 +32,24 @@ LINK = re.compile(r"(?:references|workflows|templates|tests|scripts)/[A-Za-z0-9_
 BARE_REF = re.compile(r"\b([A-Z][A-Z_]+\.md)\b")
 
 
-def md_files():
-    return sorted(p for p in ROOT.rglob("*.md"))
+def md_files(root: pathlib.Path):
+    """All .md files under root, skipping hidden dirs (.git, .claude/worktrees copies, caches)."""
+    return sorted(p for p in root.rglob("*.md") if not any(part.startswith(".") for part in p.relative_to(root).parts))
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=90)
     ap.add_argument("--today", type=lambda s: dt.date.fromisoformat(s), default=dt.date.today())
+    ap.add_argument("--root", type=pathlib.Path, default=ROOT, help="skill root (default: this script's parent)")
     a = ap.parse_args(argv)
+    root = a.root.resolve()
     problems = 0
-    ref_names = {p.name for p in (ROOT / "references").glob("*.md")}
+    ref_names = {p.name for p in (root / "references").glob("*.md")}
 
     print(f"== Freshness check (today={a.today}, stale>{a.days}d) ==")
-    for f in md_files():
-        rel = f.relative_to(ROOT)
+    for f in md_files(root):
+        rel = f.relative_to(root)
         text = f.read_text(encoding="utf-8")
         # 1. stale dates on lines mentioning verification or in register tables
         for n, line in enumerate(text.splitlines(), 1):
@@ -64,7 +68,7 @@ def main(argv=None) -> int:
             print(f"INFO   {rel}: {c} UNVERIFIED marker(s)")
         # 4. links
         for m in LINK.findall(text):
-            target = ROOT / m
+            target = root / m
             if not target.exists():
                 print(f"BROKEN {rel}: {m}")
                 problems += 1
@@ -76,7 +80,7 @@ def main(argv=None) -> int:
                 problems += 1
 
     # 3. watchlist
-    reg = ROOT / "references" / "SOURCE_REGISTRY.md"
+    reg = root / "references" / "SOURCE_REGISTRY.md"
     if reg.exists():
         sect = reg.read_text(encoding="utf-8").split("## Time-critical watchlist", 1)
         if len(sect) == 2:

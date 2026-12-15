@@ -1,0 +1,155 @@
+{
+  "_comment": "PLANTED ERRORS: B/L gross weight 10,540 vs PL 10,450 (W-61); GST invoice number differs from SB (W-62).",
+  "direction": "export",
+  "presentation_date": "2027-01-18",
+  "documents": {
+    "contract": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks, single bowl, 304 grade",
+      "hs_code": "73241000",
+      "quantity": 1200,
+      "uqc": "NOS",
+      "value": 30000,
+      "currency": "USD",
+      "incoterm": "CIF Jebel Ali",
+      "origin": "India"
+    },
+    "invoice": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks, single bowl, 304 grade",
+      "hs_code": "73241000",
+      "quantity": 1200,
+      "uqc": "NOS",
+      "net_weight_kg": 9600,
+      "gross_weight_kg": 10450,
+      "packages": 400,
+      "marks": "ANT/JEA/1-400",
+      "value": 30000,
+      "currency": "USD",
+      "incoterm": "CIF Jebel Ali",
+      "invoice_no": "SGE/EXP/2026-27/118",
+      "invoice_date": "2026-12-28",
+      "origin": "India",
+      "lines": [
+        {
+          "description": "Stainless steel kitchen sinks, single bowl, 304 grade 600mm",
+          "quantity": 800,
+          "unit_price": 24,
+          "amount": 19200
+        },
+        {
+          "description": "Stainless steel kitchen sinks, single bowl, 304 grade 800mm",
+          "quantity": 400,
+          "unit_price": 27,
+          "amount": 10800
+        }
+      ]
+    },
+    "packing_list": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks, single bowl, 304 grade",
+      "quantity": 1200,
+      "uqc": "NOS",
+      "net_weight_kg": 9600,
+      "gross_weight_kg": 10450,
+      "packages": 400,
+      "marks": "ANT/JEA/1-400",
+      "invoice_no": "SGE/EXP/2026-27/118",
+      "origin": "India",
+      "lines": [
+        {
+          "net_weight_kg": 6000,
+          "gross_weight_kg": 6550
+        },
+        {
+          "net_weight_kg": 3600,
+          "gross_weight_kg": 3900
+        }
+      ]
+    },
+    "bl": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks",
+      "gross_weight_kg": 10540,
+      "packages": 400,
+      "marks": "ANT/JEA/1-400",
+      "shipment_date": "2027-01-04",
+      "freight": "prepaid"
+    },
+    "sb": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks, single bowl, 304 grade",
+      "hs_code": "73241000",
+      "quantity": 1200,
+      "uqc": "NOS",
+      "net_weight_kg": 9600,
+      "gross_weight_kg": 10450,
+      "packages": 400,
+      "value": 30000,
+      "currency": "USD",
+      "incoterm": "CIF Jebel Ali",
+      "invoice_no": "SGE/EXP/2026-27/118",
+      "invoice_date": "2026-12-28",
+      "origin": "India",
+      "value_inr": 2505000
+    },
+    "lc": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks",
+      "currency": "USD",
+      "incoterm": "CIF Jebel Ali",
+      "origin": "India",
+      "amount": 30000,
+      "amount_tolerance_pct": 5,
+      "quantity": 1200,
+      "quantity_tolerance_pct": 5,
+      "latest_shipment_date": "2027-01-15",
+      "expiry_date": "2027-01-31",
+      "presentation_days": 21
+    },
+    "gst_invoice": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel kitchen sinks, single bowl, 304 grade",
+      "hs_code": "7324",
+      "quantity": 1200,
+      "uqc": "NOS",
+      "invoice_no": "SGE/2026-27/118",
+      "invoice_date": "2026-12-28",
+      "value_inr": 2505000
+    },
+    "insurance": {
+      "seller": "Shree Ganesh Exports Pvt Ltd",
+      "buyer": "Al Noor Trading LLC",
+      "port_loading": "INNSA1 Nhava Sheva",
+      "port_discharge": "AEJEA Jebel Ali",
+      "description": "Stainless steel sinks",
+      "currency": "USD",
+      "incoterm": "CIF",
+      "packages": 400,
+      "invoice_no": "SGE/EXP/2026-27/118",
+      "insured_value": 33000,
+      "cover_date": "2027-01-03"
+    }
+  }
+}
