@@ -1,5 +1,7 @@
 # CUSTOMS & TARIFF
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 Instrument metadata → SOURCE_REGISTRY.md. **Every rate in this file is `[VOLATILE]`.** Rates change with each Union Budget (usually 1 Feb) and through ad-hoc notifications. Always verify against the CBIC tariff and exemption notifications **applicable on the Bill of Entry date**. The duty rate is fixed by the date of filing the BE or the date of entry inward, whichever is later (Customs Act s.15).
 
 ## 1. Duty components on imports

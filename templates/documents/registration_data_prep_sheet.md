@@ -31,7 +31,7 @@
 | {{}} | {{}} | {{}} | {{}} |
 
 ## Notes
-- File the LUT at the start of **each** FY. Under CGST Rule 96A, goods supplied under LUT must be exported within 3 months of the invoice, or IGST with interest becomes payable (see COMMON_MISTAKES: Rule 96A lapse).
+- File the LUT at the start of **each** FY. Under CGST Rule 96A, goods supplied under LUT must be exported within 3 months of the invoice, or IGST with interest becomes payable (W-06).
 - Merchant exporters wanting the 0.1% GST procurement need RCMC with the relevant EPC/Commodity Board (Notif. 40/2017-CT(Rate)) — see `merchant_export_purchase_order.md`.
 - RCMC renewal and IEC update dates go into `templates/compliance_calendar.md`.
 - Portal workflows, fees and fields change `[VOLATILE]`; the portal's current screens take precedence over this sheet.

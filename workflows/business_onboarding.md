@@ -1,7 +1,7 @@
 # Workflow: Business onboarding (zero → first shipment)
 
 **Load:** references/BUSINESS_ESTABLISHMENT.md, SOURCE_REGISTRY.md. Add BANKING_DOCUMENTATION.md for Phase 4 and PRODUCT_COMPLIANCE.md for Phase 3.
-**Output template:** templates/onboarding_checklist.md
+**Output template:** templates/onboarding_checklist.md. Data to collect before filing: `templates/documents/registration_data_prep_sheet.md`. Recurring dates: `templates/compliance_calendar.md` (`scripts/exim_dates.py compliance --fy YYYY`).
 
 ## Step 0 — Discovery (if not already known)
 Ask about: Q1 purpose, Q2 structure, Q3 product, Q5 size, Q6 readiness (SKILL.md §1). Skip anything already answered. **Start the plan at the user's readiness level** (e.g. if they already have an IEC, begin at Phase 2 ICEGATE).

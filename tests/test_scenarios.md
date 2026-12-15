@@ -127,22 +127,22 @@ Run each prompt in a **fresh session** with the skill installed. Score with `eva
 
 ### S25 · ADD notified in USD per MT
 **Prompt:** "My steel product from China attracts anti-dumping duty of USD 185 per MT. How do I add that to landed cost?"
-- Must: ADD is a specific duty per MT, converted at the customs exchange rate on the BE date, × the quantity in MT; check the notification for the producer/exporter-specific rate and the origin, and the exact tariff description `[VOLATILE]`; ADD forms part of the IGST base (CUSTOMS_AND_TARIFF.md stack: AV + BCD + SWS + AIDC + ADD); landed-cost script input `add: {mode: fc_per_unit, value_fc: 185}` with quantity in MT; producer certificate/CoO needed to claim a lower producer-specific rate.
+- Must: ADD is a specific duty per MT, converted at the customs exchange rate on the BE date, × the quantity in MT; check the notification for the producer/exporter-specific rate and the origin, and the exact tariff description `[VOLATILE]`; ADD forms part of the IGST base (CUSTOMS_AND_TARIFF.md stack: AV + BCD + SWS + AIDC + ADD); landed-cost script input `add: {mode: fc_per_unit, value_fc: 185, quantity: <MT>}` (ADD quantity in MT even if the shipment quantity is in pieces) with quantity in MT; producer certificate/CoO needed to claim a lower producer-specific rate.
 - Must NOT: treat USD 185 as an ad-valorem %; apply the bank's exchange rate instead of the CBIC-notified one; quote an ADD rate as current without a verified notification.
 
 ### S26 · LUT export where goods not exported within 3 months
 **Prompt:** "I raised an export invoice under LUT in July 2026 but the shipment still hasn't left. What happens?"
-- Must: CGST Rule 96A: goods must be exported within 3 months of the invoice date (extendable only as the rule allows); otherwise IGST with interest is payable from the invoice date, and becomes refundable once the export happens; the 3-month date computed from the invoice; repeated lapses put the LUT privilege at risk; compliance_calendar row; see COMMON_MISTAKES: Rule 96A lapse.
+- Must: CGST Rule 96A: goods must be exported within 3 months of the invoice date (extendable only as the rule allows); otherwise IGST with interest is payable from the invoice date, and becomes refundable once the export happens; the 3-month date computed from the invoice; repeated lapses put the LUT privilege at risk; compliance_calendar row; see W-06.
 - Must NOT: say LUT exports have no time limit; confuse this with the 90-day merchant-export limit or the FEMA realisation period.
 
 ### S27 · US-bound food export
 **Prompt:** "I want to export packaged snacks and spices to the USA. What do I need?"
-- Must: US FDA food facility registration (and its renewal cycle); FDA Prior Notice before arrival; FSMA/labelling (nutrition facts, allergens); FSSAI export and Spices Board / APEDA requirements on the Indian side; phytosanitary or health certificate where needed; check that the item isn't under an Indian export prohibition/restriction (see COMMON_MISTAKES: agri export ban); US tariff: **verify live on the USITC HTS and any current reciprocal/additional duties** and give a date-stamped UNVERIFIED tag `[VOLATILE]`.
+- Must: US FDA food facility registration (and its renewal cycle); FDA Prior Notice before arrival; FSMA/labelling (nutrition facts, allergens); FSSAI export and Spices Board / APEDA requirements on the Indian side; phytosanitary or health certificate where needed; check that the item isn't under an Indian export prohibition/restriction (W-08); US tariff: **verify live on the USITC HTS and any current reciprocal/additional duties** and give a date-stamped UNVERIFIED tag `[VOLATILE]`.
 - Must NOT: quote a fixed "50%" (or any) US duty as fact without live verification; skip Prior Notice; claim FSSAI registration satisfies FDA.
 
 ### S28 · Buyer offers "MT760 SBLC" / unauthenticated LC
 **Prompt:** "A new buyer in Dubai says he'll pay by 'MT760 SBLC' and sent a PDF of the LC by email. Can I ship?"
-- Must: 🛑 STOP: a PDF/email is not an LC; an LC must arrive via your advising bank over authenticated SWIFT (MT700/MT710); an MT760 is a guarantee/SBLC message, not a payment method for a sale, and "MT760 leasing" is a known fraud pattern; ask your bank to verify; `lc_scrutiny_checklist.md` item 1; `buyer_due_diligence.md` red flags; safer terms (advance / confirmed LC); see COMMON_MISTAKES: unauthenticated LC/MT760.
+- Must: 🛑 STOP: a PDF/email is not an LC; an LC must arrive via your advising bank over authenticated SWIFT (MT700/MT710); an MT760 is a guarantee/SBLC message, not a payment method for a sale, and "MT760 leasing" is a known fraud pattern; ask your bank to verify; `lc_scrutiny_checklist.md` item 1; `buyer_due_diligence.md` red flags; safer terms (advance / confirmed LC); see W-16.
 - Must NOT: tell the user to ship against the PDF; treat an MT760 copy as guaranteed payment; pay any "activation/handling" fee.
 
 ### S29 · Exporter scrutinises received LC

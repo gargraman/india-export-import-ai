@@ -1,5 +1,7 @@
 # COMMON MISTAKES & PROACTIVE WARNINGS CATALOGUE
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 This is the skill's **early-warning system**. Before answering anything about a shipment, a payment or a document, scan the *Trigger* column. Surface every triggered warning using the format in SKILL.md §4A, **most severe first, at most 5**. Group the rest under "Other things to watch" as one-liners.
 
 Severity: 🛑 **STOP** = illegal, irreversible, or likely confiscation / total loss · ⚠️ **WARNING** = significant money loss, penalty, or delay · 💡 **TIP** = cheap prevention.

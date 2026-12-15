@@ -1,6 +1,6 @@
 # Workflow: Paying a foreign supplier
 
-**Load:** RBI_FEMA_AND_FOREX.md §0, §3; TRADE_FINANCE.md; EDPMS_IDPMS_EBRC.md §3–4; COMMON_MISTAKES.md §F. Letters: `templates/documents/bank_letters.md` L2, L3, L7, L8.
+**Load:** RBI_FEMA_AND_FOREX.md §0, §3; TRADE_FINANCE.md; EDPMS_IDPMS_EBRC.md §3–4; COMMON_MISTAKES.md §F. Letters: `templates/documents/bank_letters.md` L2, L3, L7, L8, L10 (SBLC/advance-payment guarantee request to the supplier).
 
 1. **Regime check**: is the transaction date on or after 01-10-2026 → 2026 Regulations? Earlier → transition (§0).
 2. **Method**: advance / LC / D/P / D/A / open account. Recommend one by risk (TRADE_FINANCE §3).
@@ -10,7 +10,7 @@
    - Same AD for the advance and the later BE matching (Reg 10(2)).
    - Gold/silver: no advance (Reg 11).
    - If the goods don't come: repatriate within the contract or extended period (Reg 12).
-4. **LC path**: LC application, credit limit or margin, draft LC review (Incoterm, latest shipment date, documents required, tolerance), UCP 600; payment on compliant documents; usance LC → acceptance and maturity.
+4. **LC path**: LC application (prepare `templates/documents/lc_application_data_sheet.md`; the bank's form prevails), credit limit or margin, draft LC review (Incoterm, latest shipment date, documents required, tolerance), UCP 600; payment on compliant documents; usance LC → acceptance and maturity.
 5. **Collection (D/P, D/A)**: the bank receives documents and releases them against payment or acceptance; pay through the same AD.
 6. **After clearance**: submit the BE to the AD → the IDPMS entry is closed. Reconcile monthly.
 7. **Costs**: SWIFT, remittance charges, forex spread, LC fees → feed into the landed cost.

@@ -19,10 +19,12 @@ Restart Claude Code. Then ask something like *"I want to import networking switc
 SKILL.md            ← short router + non-negotiables (always loaded when triggered)
 workflows/*.md      ← HOW: step sequences per user intent; each names the references it needs
 references/*.md     ← WHAT: domain facts, one topic per file, no duplication
-templates/*.md      ← deliverable skeletons (checklists, reports)
-templates/documents/ ← fill-in drafts for third parties: invoices, packing list, SLI, CB authorisation,
-                       bank letters (L1–L8), customs letters (C1–C5), claim notices (N1–N3)
-scripts/            ← deterministic code (calculations, maintenance checks)
+templates/*.md      ← deliverable skeletons (checklists, reports, costing sheet, registers, calendar)
+templates/documents/ ← fill-in drafts for third parties, indexed by trade phase 0–8 in its README:
+                       invoices, POs, LC data sheets, bill of exchange, CoO/CAROTAR sheets, PSI order,
+                       VGM, high-seas sale, DO/LOI, bank letters (L1–L10), customs letters (C1–C9), claim notices
+scripts/            ← deterministic code: landed_cost, export_cost, exim_dates, doc_check, check_freshness
+scripts/schema/     ← shared shipment JSON (doc_check input; same facts feed the documents)
 tests/              ← scenarios + scoring rubric (LLM-judged) + unit tests for scripts
 ```
 
@@ -31,8 +33,8 @@ How the layers are meant to work:
 1. **Progressive disclosure.** SKILL.md stays small. A workflow pulls in only the 2–4 references it needs, which keeps the context cheap and the answers focused.
 2. **Single source of truth.** Each fact lives in exactly one reference. Other files link to it with `→ FILE.md §section` and don't copy it. When a rule changes, you edit one place.
 3. **Facts carry freshness metadata.** Volatile facts are tagged `[VOLATILE]` and have a `Last verified: YYYY-MM-DD`. SKILL.md tells Claude to re-verify them live before calling them current.
-4. **Arithmetic happens in code, never in the LLM.** `scripts/landed_cost.py` does the duty math in Decimal.
-5. **Proactive warnings.** `references/COMMON_MISTAKES.md` is a catalogue of stable IDs (W-01…W-73), each with Trigger / Mistake / Consequence / Prevention. Every answer scans it against the user's facts and shows up to 5 bold callouts (🛑 STOP / ⚠️ WARNING / 💡 TIP) using the format in SKILL.md §4A. Add a new mistake as a new W-ID; never renumber.
+4. **Arithmetic happens in code, never in the LLM.** `landed_cost.py` (import duty stack), `export_cost.py` (export margin and incentives), `exim_dates.py` (regime-aware deadlines) and `doc_check.py` (cross-document matching) are stdlib-only, Decimal/`datetime` based and unit-tested.
+5. **Proactive warnings.** `references/COMMON_MISTAKES.md` is a catalogue of stable IDs (W-01…W-74), each with Trigger / Mistake / Consequence / Prevention. Every answer scans it against the user's facts and shows up to 5 bold callouts (🛑 STOP / ⚠️ WARNING / 💡 TIP) using the format in SKILL.md §4A. Add a new mistake as a new W-ID; never renumber.
 6. **No fake official forms.** Government/bank-prescribed forms (BE, SB, EDF, Form A1/A2, BL) are never reproduced. The document templates produce *data sheets* and *covering letters* that feed the official portal or form (`references/DOCUMENT_STANDARDS.md`).
 
 ## Tag conventions (used in references)
@@ -49,13 +51,17 @@ How the layers are meant to work:
 ```bash
 python3 scripts/check_freshness.py            # stale `Last verified` dates (>90 days), expiring items, broken internal links
 python3 scripts/check_freshness.py --days 30  # stricter
-python3 -m unittest discover -s tests -p 'test_*.py'   # script unit tests
-python3 scripts/landed_cost.py scripts/examples/china_switch.json   # sample calculation
+python3 -m pytest tests/                      # script unit tests (or: python3 -m unittest discover -s tests -p 'test_*.py')
+python3 scripts/landed_cost.py scripts/examples/china_switch.json --scenarios   # import sample
+python3 scripts/landed_cost.py scripts/examples/air_spares.json             # air: capped freight in AV
+python3 scripts/export_cost.py scripts/examples/export_cif_engineering.json --min-price 10
+python3 scripts/exim_dates.py realisation --shipment-date 2026-03-10        # regime-aware due date
+python3 scripts/doc_check.py scripts/examples/shipment_with_errors.json     # exits 1: planted mismatches
 ```
 
 **When a regulation changes:**
 
-1. Update the fact in its single home reference, then bump `Last verified`.
+1. Update the fact in its single home reference, then bump `Last verified`. If the fact is hard-coded in a script (e.g. `RODTEP_VALID_UNTIL`, FEMA regime dates in `exim_dates.py`), update the constant and its test.
 2. Add a row to `references/SOURCE_REGISTRY.md`, and mark the old instrument `SUPERSEDED`.
 3. Log the change in `templates/regulatory_change_log.md` (that file is also the live log).
 4. If behaviour changes, add or adjust a scenario in `tests/test_scenarios.md`.

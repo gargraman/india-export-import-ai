@@ -1,5 +1,7 @@
 # BUSINESS ESTABLISHMENT (entity → EXIM onboarding)
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 Portals → SOURCE_REGISTRY.md. All fees and timelines are `[VOLATILE]`, so check the official portal before you quote them.
 
 ## 1. Choosing the entity

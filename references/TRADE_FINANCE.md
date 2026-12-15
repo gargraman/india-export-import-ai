@@ -1,5 +1,7 @@
 # TRADE FINANCE
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 FEMA rules → RBI_FEMA_AND_FOREX.md. Pricing and limits are commercial and bank-specific, so never quote a bank's rate as a fact without its published source.
 
 ## 1. Payment methods ranked by risk

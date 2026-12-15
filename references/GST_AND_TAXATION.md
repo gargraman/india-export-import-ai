@@ -1,5 +1,7 @@
 # GST & TAXATION (EXIM view)
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 Instrument metadata → SOURCE_REGISTRY.md. Rates `[VOLATILE]`.
 
 ## 1. Current structure (since 22-09-2025, "GST 2.0")

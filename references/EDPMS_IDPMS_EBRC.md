@@ -1,5 +1,7 @@
 # EDPMS, IDPMS & e-BRC (operational)
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 Legal rules → RBI_FEMA_AND_FOREX.md §2–5. This file covers the **mechanics and troubleshooting**.
 
 ## 1. Glossary — never mix these up

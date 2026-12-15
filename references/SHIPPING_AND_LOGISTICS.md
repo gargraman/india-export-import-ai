@@ -1,5 +1,7 @@
 # SHIPPING & LOGISTICS
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 ## 1. Incoterms 2020 (ICC). Who pays and who bears the risk
 
 | Term | Seller delivers | Main carriage paid by | Insurance | Customs value impact (India import) |

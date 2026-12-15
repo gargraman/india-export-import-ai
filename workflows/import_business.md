@@ -4,11 +4,11 @@
 
 1. **Readiness gate.** If the user has no IEC or GSTIN or bank, insert the relevant phases from `business_onboarding.md` first. Keep it short.
 2. **Product compliance.** Run `product_compliance.md` (17-step engine). Do not skip this even when the product looks simple.
-3. **Supplier.** Run the due-diligence checklist (`templates/supplier_due_diligence.md`). For China, use the overlay in CHINA_IMPORT_COMPLIANCE §2.
+3. **Supplier.** Run the due-diligence checklist (`templates/supplier_due_diligence.md`). Order on `templates/documents/purchase_order.md` (compliance, labelling, inspection and CAROTAR clauses); give the supplier `packing_marking_instruction.md`; book `pre_shipment_inspection_order.md` for a new supplier. For China, use the overlay in CHINA_IMPORT_COMPLIANCE §2.
 4. **Commercial terms.** Incoterm (SHIPPING_AND_LOGISTICS §1) and payment method (TRADE_FINANCE §1–3). Recommend the method by risk and size.
 5. **Payment execution.** Run `import_payment.md`. State the FEMA regime (post-01-10-2026).
 6. **Landed cost and margin.** Run `landed_cost.md` with `scripts/landed_cost.py`.
-7. **Clearance.** BE process (CUSTOMS_AND_TARIFF §5), customs broker selection, other-regulator clearance at the port, and avoiding demurrage.
+7. **Clearance.** BE process (CUSTOMS_AND_TARIFF §5), customs broker selection, other-regulator clearance at the port, import monitoring registration (SIMS/NFMIMS/CIMS/PIMS, W-07), FTA claims with CAROTAR origin info (`carotar_origin_information_sheet.md`), and avoiding demurrage (`scripts/exim_dates.py demurrage`). Selling before clearance → high-seas sale (CUSTOMS §10).
 8. **Post-clearance.** Submit the BE to the AD to close IDPMS (EDPMS_IDPMS_EBRC §3); claim ITC via GSTR-2B/3B; keep records.
 9. **Deliver.** Documents → `templates/import_document_checklist.md`. Summary → MUST/CONDITIONAL/OPTIONAL table → one next action.
 

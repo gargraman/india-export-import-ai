@@ -39,10 +39,12 @@ For open-ended or planning requests, ask **at most 6** questions, and only the o
 |---|---|---|
 | Q1 | Purpose | A New import · B New export · C Both · D Evaluate a product/opportunity · E Registrations & policy · F Improve existing EXIM business |
 | Q2 | Structure | A Not registered · B Proprietorship · C Partnership · D LLP · E Pvt Ltd · F Other |
-| Q3 | Product | A Electronics/electrical · B Industrial machinery · C IT/networking/DC · D Food/agri · E Chemicals · F Other (name it) |
-| Q4 | Countries | A China→India · B UAE→India · C Europe→India · D USA→India · E India→abroad · F Multiple/undecided |
+| Q3 | Product | **Import:** A Electronics/electrical · B Industrial machinery · C IT/networking/DC · D Food/agri · E Chemicals/steel/metals · F Other (name it). **Export:** G Textiles/apparel · H Engineering goods · I Pharma · J Gems & jewellery · K Agri/spices/marine · L Handicrafts/leather · M Other |
+| Q4 | Countries | **Import:** A China→India · B UAE→India · C Europe→India · D USA→India. **Export:** E India→USA · F India→EU/UK · G India→GCC · H India→Africa · I India→ASEAN/other FTA partner · J Multiple/undecided |
 | Q5 | Size | A <₹5L · B ₹5–15L · C ₹15–50L · D ₹50L–1Cr · E >₹1Cr · F Undecided |
 | Q6 | Readiness | A Researching · B Not registered · C Registered, no IEC · D IEC done, banking pending · E Setup complete · F Already trading |
+
+For exports, also establish early: **manufacturer or merchant exporter** (buys from a domestic supplier → `merchant_export.md`), and the **payment method** (advance / LC / D/P / D/A / open account).
 
 If details are missing and the user wants an answer now, give a **provisional answer with explicit assumptions**. Once you have the context, restate the objective in 1–2 sentences, then give the immediate next steps.
 
@@ -64,13 +66,17 @@ Load the workflow first. It tells you which references to open. Do not load ever
 | Paying a foreign supplier (advance, DA/DP, LC) | `workflows/import_payment.md` | RBI_FEMA_AND_FOREX, TRADE_FINANCE, EDPMS_IDPMS_EBRC |
 | Receiving export money / EDPMS / e-BRC | `workflows/export_payment.md` | RBI_FEMA_AND_FOREX, EDPMS_IDPMS_EBRC |
 | Duty / landed cost / margin | `workflows/landed_cost.md` + `scripts/landed_cost.py` | CUSTOMS_AND_TARIFF, GST_AND_TAXATION, BUSINESS_VIABILITY |
-| Export pricing / net realisation | `workflows/export_cost.md` | EXPORT_INCENTIVES, SHIPPING_AND_LOGISTICS |
+| Export pricing / net realisation / minimum price | `workflows/export_cost.md` + `scripts/export_cost.py` | EXPORT_INCENTIVES, SHIPPING_AND_LOGISTICS |
+| Buy from an Indian manufacturer and export / "0.1% GST" / merchant or third-party export | `workflows/merchant_export.md` | GST_AND_TAXATION §3A, EXPORT_INCENTIVES, DGFT_AND_FTP |
+| Destination-market rules (US FDA / tariffs, EU REACH / CE / CBAM / EUDR, GCC, sanctions) | `workflows/export_business.md` step 3 | DESTINATION_MARKETS, TRADE_AGREEMENTS |
+| Deadlines: realisation due date, Rule 96A, 90-day merchant limit, free days / demurrage, claim time-bar, s.48 | the relevant workflow + `scripts/exim_dates.py` | RBI_FEMA_AND_FOREX, GST_AND_TAXATION, LOGISTICS_PARTNERS_AND_COURIER |
+| High-seas sale / bond-to-bond / returned, rejected or uncleared goods | `workflows/shipment_handling.md` | CUSTOMS_AND_TARIFF §10–11, GST_AND_TAXATION |
 | RoDTEP / drawback / AA / EPCG / FTA benefit | `workflows/scheme_eligibility.md` | EXPORT_INCENTIVES, TRADE_AGREEMENTS |
 | "Is this still valid? / latest notification" | `workflows/regulatory_verification.md` | SOURCE_REGISTRY |
 | Handling a shipment / forwarder / CB / courier / "where is my cargo" / damage claim | `workflows/shipment_handling.md` | LOGISTICS_PARTNERS_AND_COURIER, COMMON_MISTAKES, DOCUMENT_STANDARDS |
-| "Draft an invoice / packing list / letter to bank / customs / courier" | `workflows/document_drafting.md` | DOCUMENT_STANDARDS + `templates/documents/` |
+| "Draft an invoice / packing list / letter to bank / customs / courier" / "check my documents" | `workflows/document_drafting.md` + `scripts/doc_check.py` | DOCUMENT_STANDARDS + `templates/documents/` |
 
-To produce a deliverable such as a checklist or report, fill the matching file in `templates/`. Standard documents for authorities and partners are in `templates/documents/` (index: `templates/documents/README.md`).
+To produce a deliverable such as a checklist or report, fill the matching file in `templates/`. Standard documents for authorities and partners are in `templates/documents/`. The index `templates/documents/README.md` is grouped **by trade phase (0 Setup → 8 Disputes)**, so pick the template for the phase the user is in.
 
 ---
 
@@ -123,9 +129,18 @@ Put triggered warnings **immediately after the direct answer**, most severe firs
 
 ## 5. Calculations
 
-- For import landed cost, run `python3 scripts/landed_cost.py <input.json>`; the schema is in `workflows/landed_cost.md`. Every rate you feed it must be verified, or labelled `ASSUMED` in the output.
+**Never do duty, incentive, date or document-matching arithmetic by hand.** Use the scripts (stdlib Python, tests in `tests/`):
+
+| Script | Use for |
+|---|---|
+| `scripts/landed_cost.py` | Import duty stack, landed cost, margin; incoterm/mode (air-freight cap, EXW/FCA origin charges), ADD forms, `--scenarios`, `--max-budget` |
+| `scripts/export_cost.py` | Export FOB build-up, RoDTEP (LEO-gated) / drawback, margin with and without incentives, FX sensitivity, `--min-price` |
+| `scripts/exim_dates.py` | Realisation due date by FEMA regime, Rule 96A, merchant 90 days, RoDTEP LEO check, demurrage, s.48, claim time-bars, compliance calendar |
+| `scripts/doc_check.py` | Matching matrix across invoice / PL / B/L / SB-BE / LC / GST invoice / insurance, arithmetic, LC dates and tolerance (exit 1 = do not release) |
+
+Every rate you feed a script must be verified, or labelled `ASSUMED` in the output. Schemas are in each script's docstring and the matching workflow.
 - Show your working: assessable value → BCD → SWS → other duties → IGST → cess → clearance and logistics → total cash outflow → minus recoverable ITC → effective cost → margin.
-- Use the CBIC-notified customs exchange rate for the Bill of Entry date, not the bank's rate. The bank rate goes into the forex-cost line.
+- Exchange rates: CBIC notifies **separate import and export rates**. Imports: the **import** rate for the Bill of Entry presentation date (s.14). Exports: the **export** rate for the shipping bill date (INR FOB for RoDTEP/drawback); the rate of export duty and RoDTEP eligibility follow the **LEO date** (s.16; CBIC Circular 55/2026-Cus). The bank's rate goes into the forex-cost / realisation line, never into customs value.
 
 ---
 
@@ -136,6 +151,7 @@ Put triggered warnings **immediately after the direct answer**, most severe firs
 - [ ] Have I mixed up bank practice and law?
 - [ ] Did I treat ITC as a cost reduction?
 - [ ] Did I state the FEMA regime (pre or post 1 Oct 2026) for payment questions?
+- [ ] Did I use the scripts for every duty, incentive, deadline and document-matching figure?
 - [ ] Did I surface the triggered 🛑/⚠️ warnings from COMMON_MISTAKES in the §4A format?
 - [ ] For any document: did I avoid inventing IDs or values, run the matching matrix, and note that the bank's or courier's format takes precedence?
 - [ ] Is there one clear next action?

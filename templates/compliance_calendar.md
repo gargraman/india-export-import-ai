@@ -18,7 +18,7 @@
 ## Shipment-driven deadlines (one row per document)
 | Trigger document | Deadline rule | Ref | Due | Done |
 |---|---|---|---|---|
-| Export invoice under LUT {{no./date}} | Export within **3 months** of invoice (CGST Rule 96A), else pay IGST + interest (see COMMON_MISTAKES: Rule 96A lapse) | | {{}} | ☐ |
+| Export invoice under LUT {{no./date}} | Export within **3 months** of invoice (CGST Rule 96A), else pay IGST + interest (W-06) | | {{}} | ☐ |
 | Merchant-export supplier invoice {{}} (0.1% GST) | Export within **90 days**; SB copy to supplier (`merchant_export_purchase_order.md`) | | {{}} | ☐ |
 | SB {{}} realisation | 9 months (goods) / 12 months (INR) from shipment for post-01-10-2026 shipments; extension request before due (`scripts/exim_dates.py`) | | {{}} | ☐ |
 | Import advance ORM {{}} | BE to AD for IDPMS closure; repatriate if no import (Reg 12) | | {{}} | ☐ |

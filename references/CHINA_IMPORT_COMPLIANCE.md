@@ -1,5 +1,7 @@
 # CHINA → INDIA IMPORT COMPLIANCE
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 China is India's largest import source and carries the highest **compliance and fraud** risk. This file only holds the China-specific overlay; general rules are in the other references.
 
 ## 1. China-specific regulatory overlay

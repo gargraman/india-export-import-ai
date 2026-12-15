@@ -1,5 +1,7 @@
 # DGFT & FOREIGN TRADE POLICY
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 Instrument metadata → SOURCE_REGISTRY.md. Paragraph numbers are a guide `[VOLATILE]`: DGFT renumbers paragraphs through amendments, so cite the paragraph **and** confirm it in the current FTP/HBP text.
 
 ## Legal stack (top to bottom)

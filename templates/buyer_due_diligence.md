@@ -22,7 +22,7 @@
 ## Red flags (any one → stop and verify)
 - Urgent, unusually large first order with little negotiation on price.
 - Samples requested on **freight-collect / you-pay-courier** basis, or "registration fees" demanded from you.
-- Offer of payment by **"MT760 SBLC"**, "BG lease", or an LC that arrives as a PDF/email instead of through your advising bank (see COMMON_MISTAKES: unauthenticated LC/MT760; `lc_scrutiny_checklist.md`).
+- Offer of payment by **"MT760 SBLC"**, "BG lease", or an LC that arrives as a PDF/email instead of through your advising bank (W-16; `lc_scrutiny_checklist.md`).
 - Request to send original B/L directly or consign air cargo to the buyer on D/P terms (W-51, W-52).
 - Payment from a third party or third country with no explanation (FEMA third-party rules; `bank_letters.md` L8).
 - Change of consignee or destination after the order.

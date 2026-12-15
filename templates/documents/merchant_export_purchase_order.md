@@ -1,6 +1,6 @@
 # Merchant Export Purchase Order (to Indian manufacturer, GST @ 0.1%)
 
-*Commercial document from a merchant exporter to a registered Indian supplier (Phase 2), for procurement at concessional GST under Notif. 40/2017-Central Tax (Rate) and 41/2017-Integrated Tax (Rate). **Every condition below is mandatory**. If any one fails, the supplier's concession is lost and the merchant ends up paying the differential tax with interest (see COMMON_MISTAKES: merchant 0.1% breach). Confirm current text with your CA `[VOLATILE]`.*
+*Commercial document from a merchant exporter to a registered Indian supplier (Phase 2), for procurement at concessional GST under Notif. 40/2017-Central Tax (Rate) and 41/2017-Integrated Tax (Rate). **Every condition below is mandatory**. If any one fails, the supplier's concession is lost and the merchant ends up paying the differential tax with interest (W-17). Confirm current text with your CA `[VOLATILE]`.*
 
 ```
 PURCHASE ORDER FOR SUPPLY MEANT FOR EXPORT (0.1% GST)   PO No. {{}}   Date: {{}}
@@ -16,7 +16,7 @@ Export order ref: {{buyer, PO no., destination country}}
    {{ Port / ICD / Air cargo complex / Land customs station: ______ }}  OR
    {{ registered warehouse ______ (GSTIN ______) for aggregation before export }}
    — NOT to the merchant's own premises. Supplier to generate e-way bill showing the above
-   place of delivery (see COMMON_MISTAKES: missing e-way bill).
+   place of delivery (W-29).
 4. Merchant exporter's undertakings:
    (a) Goods will be exported within 90 days of the date of the supplier's tax invoice.
    (b) The supplier's GSTIN and tax invoice no. will be quoted on the Shipping Bill.

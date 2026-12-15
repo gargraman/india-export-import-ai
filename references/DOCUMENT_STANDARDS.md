@@ -1,5 +1,7 @@
 # DOCUMENT STANDARDS
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 What each authority or partner expects, the formatting rules that avoid rejections, and the **cross-document matching matrix**. Ready-to-fill formats → `templates/documents/`. Legal background → BANKING_DOCUMENTATION.md (banks), CUSTOMS_AND_TARIFF.md (customs).
 
 > 🛑 **Official government forms are not re-created in this skill.** Bill of Entry, Shipping Bill, LUT (RFD-11), IEC application, CoO applications and ANF forms are generated on their portals (ICEGATE, GST, DGFT). For these, the skill **guides you on the data you need to prepare**; it does not produce look-alike forms. Every template in `templates/documents/` is a *commercial* document, a *letter to an authority*, or a *preparation sheet*, and is labelled that way.

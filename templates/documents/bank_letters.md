@@ -110,7 +110,7 @@ Remit proceeds to our account {{}}; please map against SB {{}} in EDPMS and issu
 Under LC (if applicable): documents presented under LC No. {{}} of {{issuing bank}}; please examine and
    negotiate/forward; discrepancies to be advised before forwarding on approval basis.
 ```
-*Notes: Under D/P the original B/L must reach the buyer only through the bank (W-51). Air cargo on D/P gives no control unless consigned to the bank with its consent (W-52). If the buyer won't take up the documents, goods sit at destination accruing charges; decide early on re-sale, return or abandonment (see COMMON_MISTAKES: D/P abandonment).*
+*Notes: Under D/P the original B/L must reach the buyer only through the bank (W-51). Air cargo on D/P gives no control unless consigned to the bank with its consent (W-52). If the buyer won't take up the documents, goods sit at destination accruing charges; decide early on re-sale, return or abandonment (W-74).*
 
 ### L10. Request to supplier for SBLC / advance payment guarantee (import advance)
 *Letter or email to the foreign supplier (copy to your AD bank). Use when paying an advance or when bank policy requires a guarantee for advance remittance (W-12, W-57). Ask for the text to be pre-agreed and **issued by SWIFT (MT760) from the supplier's bank to your AD bank**. A PDF or email copy is not a guarantee.*
@@ -130,4 +130,4 @@ on the following key terms:
 - Governing rules: {{URDG 758 / ISP98}}; governing law {{}}
 Please send the draft wording for our bank's approval before issuance.
 ```
-*Notes: Your AD bank must verify authenticity. Treat any "MT760" offered as a payment instrument by a **buyer** as a likely fraud (see COMMON_MISTAKES: unauthenticated LC/MT760). Bank policy on when a guarantee is required for import advances varies `[VOLATILE]`.*
+*Notes: Your AD bank must verify authenticity. Treat any "MT760" offered as a payment instrument by a **buyer** as a likely fraud (W-16). Bank policy on when a guarantee is required for import advances varies `[VOLATILE]`.*

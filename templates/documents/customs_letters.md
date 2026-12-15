@@ -81,7 +81,7 @@ and that the custodian {{name}} be directed not to proceed with sale/disposal me
 We undertake to pay applicable charges.
 Enclosed: {{evidence of the pending licence/document, correspondence}}
 ```
-*Note: Under s.48, goods not cleared within 30 days of unloading (or the extended period) may be sold by the custodian after notice. Send this well before that (see COMMON_MISTAKES: s.48 auction).*
+*Note: Under s.48, goods not cleared within 30 days of unloading (or the extended period) may be sold by the custodian after notice. Send this well before that (W-37).*
 
 ### C8. Re-import (Notif. 45/2017-Cus, as amended) / s.74 re-export drawback claim — cover letter
 ```

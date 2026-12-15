@@ -1,5 +1,7 @@
 # EXPORT INCENTIVES & DUTY-NEUTRALISATION
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 **Every rate and validity here is `[VOLATILE]`.** Before you tell a user they can claim a benefit, check: (a) the scheme is in force on the **Let Export Order (LEO) date**, (b) the product's HS line is eligible, (c) the rate/cap, and (d) any exclusions.
 
 **LEO date, not SB filing date.** CBIC **Circular 55/2026-Customs dated 10-12-2026** clarifies that the **LEO date** decides RoDTEP/RoSCTL eligibility and the applicable rate (per secondary source; **confirm on cbic.gov.in**). A shipping bill filed in December 2026 whose LEO is given in January 2027 is treated as a 2027 export. Drawback follows the schedule in force on the LEO date as well (s.16 read with the Drawback Rules) `[VOLATILE]`.

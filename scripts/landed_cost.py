@@ -29,6 +29,8 @@ INPUT (JSON)  — all money in the stated unit; rates are percentages (10 = 10%)
         # {"mode":"fc_per_unit","value_fc":120,"fx":84.5}                e.g. USD per MT; fx defaults to customs_fx
         # {"mode":"reference_price","ref_price_fc":900,"fx":84.5}        ADD = max(0, qty*ref*fx - landed value)
         # landed value = AV + BCD + SWS + AIDC (all customs duties except CTA ss.3, 8B, 9, 9A); read each notification
+        # optional "quantity": the shipment quantity in the NOTIFICATION's unit (e.g. 18.5 MT) when "quantity" above
+        #   is in pieces/cartons; used by per_unit / fc_per_unit / reference_price instead of the main quantity
   "sws_on_aidc": false,               # leave false unless the notification says otherwise
   "other_duties": [{"name": "NCCD", "pct": 1}],   # optional; or {"name": "...", "inr": 1234}. Included in IGST base
   "local_gst_pct": 18,                # GST on local services; added as cost ONLY when itc_eligible is false
@@ -145,16 +147,17 @@ def compute(inp: dict) -> dict:
     landed_value = av + bcd + sws + aidc   # notification definition: all customs duties except CTA ss.3, 8B, 9, 9A
     add_cfg = inp.get("add") or {"mode": "percent", "value": 0}
     add_mode = add_cfg.get("mode", "percent")
-    if add_mode in ("per_unit", "fc_per_unit", "reference_price") and qty <= 0:
+    add_qty = D(add_cfg["quantity"]) if add_cfg.get("quantity") is not None else qty
+    if add_mode in ("per_unit", "fc_per_unit", "reference_price") and add_qty <= 0:
         if any(D(add_cfg.get(k)) > 0 for k in ("value_inr", "value_fc", "ref_price_fc")):
             raise ValueError(f"{add_mode} ADD needs a positive 'quantity'")
     add_fx = D(add_cfg.get("fx") or cfx)
     if add_mode == "per_unit":
-        add = rupee(qty * D(add_cfg.get("value_inr")))
+        add = rupee(add_qty * D(add_cfg.get("value_inr")))
     elif add_mode == "fc_per_unit":
-        add = rupee(qty * D(add_cfg.get("value_fc")) * add_fx)
+        add = rupee(add_qty * D(add_cfg.get("value_fc")) * add_fx)
     elif add_mode == "reference_price":
-        add = rupee(max(Decimal(0), qty * D(add_cfg.get("ref_price_fc")) * add_fx - landed_value))
+        add = rupee(max(Decimal(0), add_qty * D(add_cfg.get("ref_price_fc")) * add_fx - landed_value))
         flags.append("Reference-price ADD: quantity must be in the notification's unit (e.g. MT) and landed value "
                      "computed per the notification's definition. Verify with your CB.")
     elif add_mode == "percent":
@@ -164,6 +167,9 @@ def compute(inp: dict) -> dict:
         add = rupee(pct(landed_value if base == "landed_value" else av, D(add_cfg.get("value"))))
     else:
         raise ValueError(f"unknown ADD mode {add_mode!r}")
+    if add_mode in ("per_unit", "fc_per_unit") and add and add_cfg.get("quantity") is None:
+        flags.append("Specific ADD charged on 'quantity'. If the notification's unit differs (e.g. per MT while "
+                     "quantity is pieces), set add.quantity in that unit.")
     add_label = sources.get("add") or ("ASSUMED" if add else "n/a")
 
     other_lines = []

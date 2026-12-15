@@ -107,6 +107,15 @@ class LandedCostTests(unittest.TestCase):
         L = lc.compute({**BASE, "add": {"mode": "fc_per_unit", "value_fc": 5}})["lines"]
         self.assertEqual(L["add_cvd_sg"], Decimal("4000"))          # 10 * 5 * 80
 
+    def test_fc_per_unit_add_with_notification_quantity(self):
+        o = lc.compute({**BASE, "add": {"mode": "fc_per_unit", "value_fc": 185, "quantity": "0.5"}})
+        self.assertEqual(o["lines"]["add_cvd_sg"], Decimal("7400"))   # 0.5 MT * 185 * 80, not 10 pieces
+        self.assertFalse(any("set add.quantity" in f for f in o["flags"]))
+
+    def test_specific_add_without_unit_quantity_is_flagged(self):
+        o = lc.compute({**BASE, "add": {"mode": "fc_per_unit", "value_fc": 5}})
+        self.assertTrue(any("set add.quantity" in f for f in o["flags"]))
+
     def test_reference_price_add(self):
         L = lc.compute({**BASE, "add": {"mode": "reference_price", "ref_price_fc": 130}})["lines"]
         self.assertEqual(L["landed_value_for_add"], Decimal("98568"))

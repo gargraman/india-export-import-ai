@@ -1,5 +1,7 @@
 # BANKING DOCUMENTATION
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 **Golden rule:** the lists below cover typical requirements. Each bank publishes its own forms and SOPs (Tier 3). When the user names a bank, fetch that bank's official EXIM/trade-services page or customer guide and build a bank-specific checklist with `templates/bank_document_checklist.md`. Never claim the forms are identical across banks.
 
 Status key: **M** = mandatory (law or near-universal requirement) · **C** = conditional (state the condition) · **O** = optional.

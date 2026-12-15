@@ -1,5 +1,7 @@
 # HS CLASSIFICATION
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 **Rule: never give a definitive 8-digit code without enough technical detail.** Give candidate codes, the facts that decide between them, and the risk if you get it wrong.
 
 ## 1. Structure

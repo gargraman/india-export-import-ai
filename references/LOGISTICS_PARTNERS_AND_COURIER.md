@@ -1,5 +1,7 @@
 # LOGISTICS PARTNERS, COURIER & POSTAL
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 How to choose, contract, pay and supervise the people who physically move and clear your goods. Incoterms and modes → SHIPPING_AND_LOGISTICS.md. Mistake catalogue (warning IDs `W-xx`) → COMMON_MISTAKES.md. Document formats → templates/documents/.
 
 ---

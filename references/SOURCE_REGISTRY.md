@@ -79,7 +79,7 @@ Each row records: Title | Authority | Number | Published | Effective | Status | 
 | GST rate rationalisation ("GST 2.0", 56th Council) | GST Council / CBIC | Rate notifications Sept 2025 | 09-2025 | 22-09-2025 | CURRENT. Slabs 5% / 18% / 40% (+3% bullion); compensation cess removed for most goods (22-09-2025), and nil for tobacco/pan masala from 01-02-2026 `[VOLATILE]` | Earlier 5/12/18/28 structure | https://www.cbic.gov.in/ | 2026-12-15 |
 | RoDTEP Scheme continuation | DGFT | Notif. 41/2026-27 (on dgft.gov.in; S.O. number blank in the DGFT copy, "S.O. 5435(E)" only in secondary sources) | 30-09-2026 | to **31-12-2026** | CURRENT. **Expiry imminent** | Notif. 74/2025-26 (to 30-09-2026) | https://www.dgft.gov.in/CP/?opt=rodtep | 2026-12-15 |
 | Interest Equalisation Scheme | DGFT/RBI | RBI circular 09-10-2024 | — | ended 31-12-2024 | **EXPIRED**; consolidated into the Export Promotion Mission | — | https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12738 | 2026-12-15 |
-| Export Promotion Mission (EPM) | Cabinet / DGFT | Cabinet approval 12-11-2025; DGFT Trade Notice 20/2025-26 (02-01-2026) | 12-11-2025 | FY2025-26 to 2030-31 | CURRENT. ₹25,060 crore outlay; Niryat Protsahan interest subvention 2.75% p.a. for MSMEs (cap ₹50 lakh/yr; positive HSN list; pilot via RBI) `[VOLATILE]` | IES, MAI (consolidated) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189381 | 2026-12-15 |
+| Export Promotion Mission (EPM) | Cabinet / DGFT | Cabinet approval 12-11-2025; DGFT Trade Notice 20/2025-26 (02-01-2026) **UNVERIFIED**; trade notices found: TN 03/2026-27 (13-05-2026) + July 2026 clarification (MSME-only, UIN within 15 days) | 12-11-2025 | FY2025-26 to 2030-31 | CURRENT. ₹25,060 crore outlay; Niryat Protsahan interest subvention 2.75% p.a. for MSMEs (cap ₹50 lakh/yr; positive HSN list; pilot via RBI) `[VOLATILE]` | IES, MAI (consolidated) | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189381 | 2026-12-15 |
 | India–UAE CEPA | MoC&I | — | 18-02-2022 | 01-05-2022 | CURRENT | — | commerce.gov.in | 2026-12-15 |
 | India–Australia ECTA | MoC&I | — | 02-04-2022 | 29-12-2022 | CURRENT | — | commerce.gov.in | 2026-12-15 |
 | India–EFTA TEPA | MoC&I | — | 10-03-2024 | 01-10-2025 | CURRENT | — | https://www.efta.int/trade-relations/free-trade-network/india | 2026-12-15 |
@@ -87,18 +87,34 @@ Each row records: Title | Authority | Number | Published | Effective | Status | 
 | India–UK CETA | MoC&I | — | 24-07-2025 | 15-07-2026 | CURRENT | — | https://www.pib.gov.in/PressReleasePage.aspx?PRID=2274280 ; https://www.business.gov.uk/campaign/alive-with-opportunity/the-uk-india-trade-deal/ | 2026-12-15 |
 | India–New Zealand FTA | MoC&I | — | 27-04-2026 | 20-10-2026 | CURRENT (Customs Notif. 32/2026-Cus per secondary listing) | — | https://www.mfat.govt.nz/en/trade/free-trade-agreements/free-trade-agreements-in-force/new-zealand-india-free-trade-agreement | 2026-12-15 |
 | India–EU FTA | MoC&I / EU | — | Signing scheduled 16-12-2026 | Not in force; Council approved signature + provisional application (date depends on both sides' procedures) | **UPCOMING** | — | Consilium press release 09-12-2026 (blocked to automated fetch; seen via search snippet) | 2026-12-15 |
+| CBIC Circular 55/2026-Customs (RoDTEP/RoSCTL by LEO date) | CBIC | Circ. 55/2026-Cus | 10-12-2026 | on issue | CURRENT. Eligibility and rate follow the **LEO date**, not the SB filing date (confirm the text on cbic.gov.in) | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Customs Valuation Rules amendment (CVR r.10(2)) | CBIC | Notif. 91/2017-Cus (NT) | 26-09-2017 | 26-09-2017 | CURRENT. Air freight in AV capped at 20% of FOB; transhipment within India excluded; 1% landing charge abolished | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Merchant export at 0.1% GST | CBIC (GST) | Notif. 40/2017-CT(R), 41/2017-IT(R) | 23-10-2017 | 23-10-2017 | CURRENT. Export within 90 days of the supplier invoice, EPC registration, direct movement, supplier GSTIN on the SB | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| CGST Rule 96A (export under LUT) | CBIC (GST) | Text last substituted by Notif. 12/2024-CT | 10-07-2024 | — | CURRENT. Goods: export within 3 months of invoice; services: payment within 1 year | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| E-invoicing threshold ₹5 Cr | CBIC (GST) | Notif. 10/2023-CT | 10-05-2023 | 01-08-2023 | CURRENT | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Re-import of exported goods | CBIC | Notif. 45/2017-Cus, as amended by 08/2026-Cus | 30-06-2017 | amended 01-04-2026 | CURRENT. Read with s.74 (98% drawback on re-export within 2 years) and s.48 (30-day custodian sale) | — | https://www.cbic.gov.in/ | 2026-12-15 |
+| Courier return-to-origin for uncleared goods | CBIC | Notif. 34/2026-Cus (NT) vs 33/2026 Reg 5(6) | 2026 | 01-04-2026 | **UNVERIFIED** which notification carries the 15-day RTO rule; reconcile with the gazette text | — | PIB PRID 2247313 | 2026-12-15 |
+| Payment aggregators — cross-border (PA-CB) | RBI | Master Direction 15-09-2025 | 15-09-2025 | — | CURRENT. ₹25 lakh per transaction cap; transaction-level mapping to EDPMS | — | https://www.rbi.org.in/ | 2026-12-15 |
+| Chemical Import Monitoring System (CHIMS) | DGFT | Notif. 41/2024-25 | 2024 | 29-11-2024 | **DISCONTINUED**. SIMS / NFMIMS / CIMS / PIMS continue (₹500 each; PIMS valid 75 days); official 2026 status page UNVERIFIED | — | https://content.dgft.gov.in/ | 2026-12-15 |
+| EU CBAM simplification (de-minimis 50 t/yr) | EU | Reg (EU) 2025/2083 | 2025 | definitive period from 01-01-2026 | CURRENT. Certificate sales from 01-02-2027; first annual declaration 30-09-2027 | — | https://taxation-customs.ec.europa.eu/ | 2026-12-15 |
+| EUDR application dates | EU | Reg (EU) 2025/2650 | 2025 | large operators 30-12-2026; micro/small 30-06-2027 | CURRENT | — | https://environment.ec.europa.eu/ | 2026-12-15 |
 
 ## Time-critical watchlist (re-check on every relevant answer)
 
 | Item | Date | What to check |
 |---|---|---|
-| RoDTEP validity | **31-12-2026** | Has DGFT notified a further extension or new rates for 2027? If not, don't promise RoDTEP for shipments after 31-12-2026. |
+| RoDTEP validity | **31-12-2026** | Re-check dgft.gov.in after 25-12-2026: any extension or 2027 rates? If not, no RoDTEP for a **LEO** after 31-12-2026 (Circ. 55/2026-Cus). Update `RODTEP_VALID_UNTIL` in `scripts/export_cost.py` and `scripts/exim_dates.py`. |
 | India–EU FTA | Signing 16-12-2026; provisional application/entry into force date not fixed | No preferential duty until a CBIC tariff notification exists |
 | FEMA 2026 regime | In force since 01-10-2026 | Transactions straddling the date: Reg 20, the saving clause, and the Nov 2025 trade-relief extension (→ RBI_FEMA_AND_FOREX.md §0) |
 | Union Budget | ~01-02 each year | BCD/SWS/AIDC changes from Budget day or a notified date; re-verify every duty rate quoted |
 | IEC annual update | 01-04 to 30-06 every year | An IEC not updated in that window is deactivated |
-| Drawback AIR schedule | Usually revised by CBIC late in the year | Use the schedule applicable on the shipping bill date |
-| Customs exchange rate | Notified by CBIC, normally twice a month | Use the rate in force on the BE/SB date |
+| Drawback AIR schedule | Usually revised by CBIC late in the year | Use the schedule in force on the **LEO date** (s.16 / s.75) |
+| Customs exchange rate | Notified by CBIC, normally twice a month | Separate **import** (BE presentation date, s.14) and **export** (SB date) rates; never the bank rate |
+| US tariffs on Indian goods `[VOLATILE]` | USTR s.301 comments due 05-01-2027 | Interim India–US deal (14 Dec 2026) proposes 17%, **not in force**. Currently MFN + 10% (s.301) since 24 Jul 2026; s.232 goods separate. Never quote the old 25% + 25%. Secondary sources only → check USTR/CBP before quoting |
+| EU CBAM certificates | 01-02-2027 | Certificate sales start; EU importers will pass the cost to Indian steel/aluminium exporters |
+| EUDR (large operators) | 30-12-2026 | Due-diligence statement for coffee, cocoa, rubber, soy, palm, cattle, wood exports to the EU |
+| US FDA food facility registration renewal | 31-12-2026 | Biennial renewal (Oct–Dec of even years); lapsed registration → US shipments refused |
+| UK CBAM | 01-01-2027 | UK carbon border levy starts; check scope for steel/aluminium exports to the UK |
 | HS 2028 nomenclature | 01-01-2028 | WCO HS 2028 edition → Indian tariff/ITC(HS) re-alignment; RoDTEP lines and FTA PSRs remap |
 
 ## How to verify a fact live (procedure)

@@ -6,7 +6,7 @@
 
 | # | Check | Result | Action if failed |
 |---|---|---|---|
-| 1 | **Authenticated**: received from your advising bank via SWIFT (MT700/MT710), not a PDF/email/"MT760 copy" from the buyer | | 🛑 Treat as not an LC; do not ship (see COMMON_MISTAKES: unauthenticated LC/MT760) |
+| 1 | **Authenticated**: received from your advising bank via SWIFT (MT700/MT710), not a PDF/email/"MT760 copy" from the buyer | | 🛑 Treat as not an LC; do not ship (W-16) |
 | 2 | Issuing bank standing & country risk (rating, sanctions, FX transfer delays) | | Ask for confirmation (field 49) by a bank you accept |
 | 3 | Irrevocable; governed by UCP 600 (field 40E) | | Amend |
 | 4 | Beneficiary name/address exactly as yours (IEC) | | Amend |

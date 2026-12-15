@@ -1,5 +1,7 @@
 # PRODUCT COMPLIANCE (beyond DGFT policy)
 
+*Last verified: 2026-12-15 (skill-wide source pass). Facts tagged `[VOLATILE]` must still be re-checked live before quoting.*
+
 **A Free ITC(HS) status does not waive any of the requirements below.** Check every row that could apply. Portals → SOURCE_REGISTRY.md. Lists of covered products change often `[VOLATILE]`.
 
 ## 1. Regulator matrix
