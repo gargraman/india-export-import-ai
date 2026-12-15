@@ -22,6 +22,8 @@ Importer's safety ▼ (reverse order)
 | **D/A** | Bank releases documents when the buyer accepts a bill payable later | Credit risk until maturity | Low | Accepted bill of exchange |
 | **Open account** | Goods and documents sent directly; payment later | Highest | Lowest | Invoice; ECGC cover strongly advised |
 
+**Rulebooks (ICC):** UCP 600 (LCs) · **ISBP 821** (International Standard Banking Practice: how banks examine documents under UCP 600; use it when checking an LC document set) · URC 522 (collections) · **URDG 758** (demand guarantees) · ISP98 (standbys).
+
 **LC discrepancies** (late shipment, documents inconsistent with each other, wrong description) are the #1 reason for refused payment under an LC. Have the bank check the draft LC **before** accepting it.
 
 ## 2. Instruments
@@ -29,7 +31,7 @@ Importer's safety ▼ (reverse order)
 | Instrument | Purpose | Who uses it | Key conditions |
 |---|---|---|---|
 | **Letter of Credit** (sight/usance; confirmed; transferable; back-to-back) | Payment security | Importer opens; exporter receives | Needs a credit limit or cash margin at the opening bank; UCP 600 |
-| **Bank Guarantee (BG)** | Performance or financial guarantee within India or abroad | Either side | Limit/margin; counter-guarantee for foreign BGs |
+| **Bank Guarantee (BG)** | Performance or financial guarantee within India or abroad | Either side | Limit/margin; counter-guarantee for foreign BGs; foreign demand guarantees usually under **URDG 758** |
 | **SBLC (Standby LC)** | Guarantee-like LC, paid on default (ISP98/UCP) | Supplier provides one to secure the importer's advance; or a buyer's credit backing | May be required by the AD for advance remittances (Reg 10(3)) |
 | **Packing Credit (PCFC / pre-shipment, INR or FC)** | Working capital to make or buy export goods | Exporters with confirmed orders/LCs | Repaid from export proceeds; tenor and interest are bank/RBI framework `[VOLATILE]` |
 | **Post-shipment credit** (bill discounting/negotiation, EBRD) | Cash after shipment, before buyer pays | Exporters | Under LC or collection; ECGC cover may be required |
@@ -47,3 +49,14 @@ Importer's safety ▼ (reverse order)
 
 ## 4. Cost lines to include in viability
 LC opening/amendment/negotiation fees, SWIFT charges, confirmation fee (foreign bank), discounting interest, forex spread, BG commission, ECGC premium. Use the bank's published schedule of charges or say "assumed".
+
+## 5. Exporter-side fraud and buyer risk: controls
+
+| Risk | What it looks like | Control |
+|---|---|---|
+| **Fake or unauthenticated LC / SBLC** | An LC/SBLC "copy" e-mailed as a PDF, or sent by the buyer directly, or from a bank you cannot verify | Accept **only an LC advised to you through your own bank** and **authenticated via SWIFT** (MT700/MT760 received by your bank). Never ship against a PDF. Warning **W-16** 🛑 |
+| **"MT760 leasing / monetisation" offers** | Offers to "lease" a bank guarantee/SBLC, or to "monetise" an MT760, for an upfront fee | **These are scams.** No genuine bank instrument is leased for a fee. Walk away (W-16) |
+| **Buyer with no credit standing** | New buyer asking for D/A or open account | Check the buyer on **ECGC**: obtain a **buyer credit limit** and confirm the buyer/country is not on ECGC's **Specific Approval List (SAL)** or restricted cover list before agreeing to D/A or open account; get trade references; screen sanctions (DESTINATION_MARKETS.md §7) |
+| **Buyer abandons cargo under D/P** | Buyer does not pay or take up documents once the goods arrive, often to force a discount | Ship on **CIF/CIP** with your own carrier and insurance (SHIPPING_AND_LOGISTICS.md §1); get a meaningful advance; know the destination's abandonment/auction timeline; budget for **return freight, demurrage, re-import (Notif. 45/2017) or distress resale** (CUSTOMS_AND_TARIFF.md §11). Warning **W-74** |
+| **Post-arrival quality claim used to renegotiate** | "Goods are defective" after arrival, with a demand for a price cut | Use a **pre-shipment inspection certificate from an independent agency** (SGS/Bureau Veritas/Intertek or an agreed surveyor) named in the contract as final on quality, plus photos/samples; a contract clause with a short claim window and a joint survey at destination |
+| **Fake buyer / advance-fee scams** | Large orders that need you to pay "registration", "import licence" or "inspection" fees to the buyer's agent | Do not pay; verify the company registry, website age, domain e-mail, and references independently |

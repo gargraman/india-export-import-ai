@@ -49,3 +49,23 @@ Advance paid and goods not received → see Reg 12 (repatriate, or face SBLC req
 - Use **one AD bank** for both advances and realisations (it is required anyway by Reg 10).
 - Reconcile EDPMS/IDPMS **monthly**. Most banks give an outstanding-entries report on request or through their portal.
 - Keep a register: SB/BoE → amount → due date → IRM/ORM → closure date → e-BRC no.
+
+## 6. Receipts and payments through a cross-border payment aggregator (PA-CB)
+
+Rules → RBI_FEMA_AND_FOREX.md §6 (RBI Master Direction on Payment Aggregators, 15-09-2025; **₹25 lakh per transaction cap**, para 11(d) `[VOLATILE]`).
+
+```
+Buyer pays on PA-CB checkout ──> PA-CB collects in FX, settles INR via its AD bank
+PA-CB gives transaction-level data (invoice no., SB/CSB no., buyer, amount) ──> its AD
+AD reports to EDPMS (export) / IDPMS (import) ──> EDPMS entry closed against the SB/CSB
+Realisation data ──> DGFT ──> e-BRC
+```
+
+| Check | Why |
+|---|---|
+| PA-CB is RBI-authorised and settles through an AD that reports to EDPMS | Unreported receipts leave the SB open and block GST refund and incentives |
+| Every receipt is tagged with the **invoice and SB/CSB number** | Bulk settlements without transaction data cannot be mapped |
+| Ask for the **settlement report** and reconcile it to the SBs monthly | Fees deducted by the PA-CB show up as short realisation; ask the AD how to treat them (Reg 6 reduction) |
+| No single transaction above the cap | Larger orders need the normal bank route |
+
+Symptom → fix: *"Paid via the gateway, but EDPMS still open"* → get the transaction-level report from the PA-CB, send it to your AD (or the PA-CB's AD) with the SB numbers, and ask for mapping. Warning W-60.

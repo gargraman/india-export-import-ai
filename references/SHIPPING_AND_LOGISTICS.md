@@ -4,16 +4,26 @@
 
 | Term | Seller delivers | Main carriage paid by | Insurance | Customs value impact (India import) |
 |---|---|---|---|---|
-| EXW | At seller's premises | Buyer | Buyer | Add all costs to reach the Indian port |
-| FCA | To buyer's carrier | Buyer | Buyer | Add freight + insurance |
-| FOB (sea only) | On board at origin port | Buyer | Buyer | Add freight + insurance |
+| EXW | At seller's premises | Buyer | Buyer | Add all costs to reach the Indian port (origin charges + freight + insurance) |
+| FCA | To buyer's carrier | Buyer | Buyer | Add origin charges up to loading (if FCA seller's premises/inland) + freight + insurance |
+| FOB (sea only; non-containerised) | On board at origin port | Buyer | Buyer | Add freight + insurance |
 | CFR (sea) | On board; seller pays freight | Seller | Buyer | Add insurance |
 | CIF (sea) | On board; seller pays freight + min. insurance | Seller | Seller (ICC-C minimum) | Approximately the AV basis |
 | CPT / CIP | To first carrier; seller pays carriage (CIP: ICC-A insurance) | Seller | CIP: seller | |
 | DAP / DPU | At named destination | Seller | Seller | Exclude post-importation costs from the AV |
 | DDP | Cleared, duty paid | Seller | Seller | Foreign seller needs an Indian IEC/importer of record, so it is **rarely workable** for imports into India |
 
-**Advice for first-timers (recommendation):** import on **FOB** with your own forwarder for freight control, or CIF for simplicity on small consignments. Export on **FOB/CIF** with LC terms aligned to the document set.
+**Sea-only terms and containers:** in ICC's guidance, **FOB, CFR and CIF are meant for sea and inland-waterway transport of non-containerised cargo** (goods loaded "on board" by the seller). For **containerised cargo**, the seller hands the container over at a terminal/CFS well before loading, so the risk gap makes **FCA, CPT and CIP** the correct equivalents. FOB/CIF are still common in Indian container trade and banks accept them, but recommend the "C/F-group container" terms when the user is free to choose.
+
+**Advice (recommendation):**
+
+| You are | Prefer | Why |
+|---|---|---|
+| **Importer** | **FCA** (containers) or **FOB** (bulk/break-bulk) with **your own forwarder** | Freight control; avoids inflated destination charges from a supplier-nominated forwarder (W-21). CIF/CIP only for small, simple consignments with destination charges quoted in writing |
+| **Exporter on D/P, D/A or open account** | **CIF / CIP / CPT** (you book the carrier) | You choose the carrier and **control the B/L/AWB** until the bank releases documents, and you hold the insurance if the buyer refuses the goods (W-51, W-52, W-74) |
+| **Exporter on advance or a confirmed LC** | FCA/FOB acceptable | Payment is secured; align the Incoterm with the LC's transport-document clause |
+
+Always write the named place and version, e.g. "FCA Nhava Sheva CFS, Incoterms® 2020" (W-14).
 
 ## 2. Modes & choices
 - **FCL vs LCL**: LCL suits < ~15 CBM but has higher per-unit and CFS charges.

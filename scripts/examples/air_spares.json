@@ -1,0 +1,20 @@
+{
+  "_comment": "ILLUSTRATIVE ONLY. Air import where actual freight (USD 900) exceeds 20% of FOB (USD 3,000 -> cap 600). Rates are placeholders.",
+  "currency": "USD",
+  "incoterm": "FCA",
+  "mode": "air",
+  "fob": 3000,
+  "origin_charges": 80,
+  "freight": 900,
+  "insurance": 25,
+  "customs_fx": 85.00,
+  "bank_fx": 85.60,
+  "quantity": 40,
+  "rates": {"bcd": 7.5, "sws": 10, "aidc": 0, "igst": 18, "cess": 0},
+  "add": {"mode": "percent", "value": 0},
+  "local_costs_inr": {"cb_fees": 6000, "airport_cargo_terminal": 9000, "inland": 3000, "bank_charges": 1500},
+  "working_capital": {"annual_rate_pct": 12, "days": 45},
+  "itc_eligible": true,
+  "selling_price_per_unit_inr": 11500,
+  "sources": {}
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "ILLUSTRATIVE ONLY. Merchant export of engineering goods on CIF. Incentive rates are placeholders, not Appendix 4R/AIR data.",
+  "currency": "USD",
+  "incoterm": "CIF",
+  "quantity": 1000,
+  "price_per_unit_fc": 12.50,
+  "freight_fc": 900,
+  "insurance_fc": 40,
+  "export_fx": 83.50,
+  "bank_fx": 84.10,
+  "costs_inr": {"procurement": 820000, "packaging": 15000, "inland_to_port": 18000, "cha_port_cfs": 12000, "documentation_coo": 3000},
+  "bank_charges_inr": 6000,
+  "ecgc_premium_pct": 0.3,
+  "packing_credit": {"amount_inr": 500000, "annual_rate_pct": 9, "days": 75},
+  "incentives": {"rodtep_pct": 0.9, "scrip_realisation_pct": 95, "drawback_pct": 1.2},
+  "leo_date": "2026-12-22",
+  "gst_refund_inr": 0,
+  "fx_sensitivity_pct": 5,
+  "sources": {}
+}

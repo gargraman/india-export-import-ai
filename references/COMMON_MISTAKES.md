@@ -17,6 +17,10 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-03 | ⚠️ | Entity name/address variants | Name/address on invoice, B/L, BE differs from IEC/GSTIN | BE amendment, ITC mismatch, bank rejection | Use the **exact** IEC name and address on every document |
 | W-04 | ⚠️ | Export without IGST | LUT not renewed for the new FY | Exports technically need IGST payment; refund trouble | File RFD-11 at the start of each FY |
 | W-05 | 🛑 | Product regulated (BIS/CRS, WPC, FSSAI, CDSCO, EPR) | Goods shipped before the certification/licence is in hand | Detention, re-export or destruction at your cost | No booking until the licence/registration number exists for **that model + manufacturer** |
+| W-06 | ⚠️ | Export of goods under LUT where the invoice is raised well before shipment, or the vessel/production slips | Goods not exported within **3 months of the invoice date** (Rule 96A) | IGST + interest payable within 15 days of the lapse; LUT can be withdrawn until paid | Raise the export invoice close to shipment; diarise the 3-month date (`scripts/exim_dates.py`); seek an extension before expiry or pay IGST + interest promptly (GST_AND_TAXATION.md §3) |
+| W-07 | ⚠️ | Importing steel, aluminium/copper/other non-ferrous metals, coal, or paper/paperboard | No **SIMS / NFMIMS / CIMS / PIMS** registration before the BE | BE cannot be filed/assessed; demurrage while you register; possible penalty for a non-compliant import | Register on the DGFT portal before the BE (₹500 each; PIMS valid 75 days) `[VOLATILE]` (PRODUCT_COMPLIANCE.md §1) |
+| W-08 | ⚠️ | Exporting rice, wheat, sugar, onion or other policy-sensitive agri goods | Assuming the export policy at quotation still applies on the LEO date | Ban, MEP, export duty or STE route imposed overnight; cargo stuck at port; buyer damages claim | Re-check ITC(HS) Schedule II on the expected LEO date; government-action force-majeure clause in the contract (DGFT_AND_FTP.md §Agri) |
+| W-09 | ⚠️ | Export priced with RoDTEP near a scheme end date (now: LEO on/after 01-01-2027) | Quoting RoDTEP for a shipment whose **LEO** falls after the scheme's end | Benefit not available; the margin was built on money that never comes | Eligibility and rate follow the **LEO date** (Circular 55/2026-Cus); price without RoDTEP unless an extension is notified; re-check dgft.gov.in after 25-12-2026 (EXPORT_INCENTIVES.md) |
 
 ## B. Contracting & suppliers
 
@@ -27,6 +31,8 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-13 | ⚠️ | No written contract | PI-only deal with no specs, quality, delivery, dispute terms | Disputes unwinnable; bank may question the transaction | Use the sales contract template; attach the spec sheet |
 | W-14 | ⚠️ | Incoterm vague ("CIF" with no port/version) | Incoterm without named place and "Incoterms 2020" | Cost and risk disputes | Write it like "FOB Ningbo, Incoterms® 2020" |
 | W-15 | ⚠️ | Supplier says "we'll declare lower value to save duty" | Under-invoicing | Confiscation, penalty, criminal exposure; FEMA breach; customs rejects the value anyway | Refuse. Declare the true transaction value. |
+| W-16 | 🛑 | Buyer sends an LC/SBLC by e-mail or PDF, or someone offers an "MT760 lease/monetisation" | Shipping against an **unauthenticated LC/SBLC**, or paying a fee for a "leased" instrument | Goods shipped with no payment security; fee lost to fraudsters | Accept only LCs/SBLCs **advised and authenticated through your bank via SWIFT**; "MT760 leasing" offers are scams (TRADE_FINANCE.md §5) |
+| W-17 | ⚠️ | Merchant export buying at **0.1% GST** | Export more than **90 days** after the supplier's invoice, supplier's GSTIN/invoice no. missing from the SB, goods not moved directly to the port/registered warehouse, no RCMC, or SB/EGM copy not sent to the supplier | Supplier loses the concession and is liable for **full GST + interest**; it recovers from you; supplier relationship and dispute | PO with the 0.1% conditions; supplier GSTIN + invoice no. on the SB; track the 90-day date; send SB + EGM copy to the supplier (`workflows/merchant_export.md`, GST_AND_TAXATION.md §3A) |
 
 ## C. Freight & logistics partners
 
@@ -40,6 +46,7 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-26 | ⚠️ | Wooden pallets/crates | Non-ISPM-15 wood | Fumigation/rejection at destination or in India | Use ISPM-15 stamped wood or plastic pallets |
 | W-27 | 🛑 | Batteries, perfumes, aerosols, chemicals, magnets | Undeclared dangerous goods | Fines, carrier bans, safety incidents, liability | Classify by UN number; provide MSDS + DG declaration; DG-accepted carrier |
 | W-28 | ⚠️ | Container deposit paid | Not tracking the empty return and deposit refund | Deposit lost or deducted | Get the empty-return receipt; diarise the refund claim |
+| W-29 | ⚠️ | Moving imported goods port/CFS → warehouse/factory, or export goods factory → port | No **e-way bill** (import leg: document type "Bill of Entry" with BE no./date) | Truck detained; goods seized with penalty (CGST s.129); missed vessel or demurrage | Generate the e-way bill before the truck moves; give the transporter the BE/invoice copy (GST_AND_TAXATION.md §3B) |
 
 ## D. Customs broker & clearance
 
@@ -50,7 +57,9 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-33 | ⚠️ | Claiming an exemption/FTA rate | Claiming a benefit without the documents (CoO, end-use, IGCR) | Duty demand + interest + penalty, possibly years later | Hold the documents before claiming; CAROTAR Form I data ready |
 | W-34 | ⚠️ | Examination ordered | Nobody attends; goods repacked carelessly | Delays, damage, shortage disputes | CB or your representative attends; photos |
 | W-35 | ⚠️ | Error found after filing | Ignoring a wrong BE/SB | EDPMS/refund/ITC mismatches forever | Apply for amendment (Customs Act s.149) quickly, with supporting docs |
-| W-36 | 💡 | Goods rejected/unsellable after arrival | Not knowing the options | Ongoing storage charges | Options: re-export, abandonment (s.23), warehousing. Decide fast. |
+| W-36 | 💡 | Goods rejected/unsellable after arrival | Not knowing the options | Ongoing storage charges | Options: re-export (s.74), abandonment (s.23), warehousing, return-to-origin. Decide fast (CUSTOMS_AND_TARIFF.md §11; W-37). |
+| W-37 | ⚠️ | Imported goods lying uncleared (dispute, missing licence, funds, buyer backs out) | Letting the goods sit **beyond 30 days from unloading** without an extension | Custodian may **sell the goods by auction after notice** (s.48); charges keep running | Clear, warehouse, abandon (s.23) or seek an extension of time **before day 30** (CUSTOMS_AND_TARIFF.md §11) |
+| W-38 | 💡 | Air import with high actual freight | Loading the full air freight into the AV | Overpaying duty | Freight in AV is capped at **20% of FOB** for air (CVR Rule 10(2) proviso); show cash freight separately (CUSTOMS_AND_TARIFF.md §2) |
 
 ## E. Courier & postal
 
@@ -74,6 +83,7 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-57 | ⚠️ | Import advance, goods not coming | Not recovering the advance | Reg 12: future advances need an SBLC | Recover/repatriate; get the AD closure |
 | W-58 | ⚠️ | Landed cost | Treating IGST ITC as profit, or forgetting IGST cash at the port | Cash crunch at clearance; inflated margin | Fund IGST upfront; show it as recoverable |
 | W-59 | 💡 | Big FX exposure | Unhedged long payment terms | Margin wiped out by INR moves | Forward cover for contracted exposure |
+| W-60 | ⚠️ | Export proceeds received through a payment gateway / cross-border payment aggregator (PA-CB) | Receipt not mapped to the SB in **EDPMS** (no transaction-level data), or a transaction above the **₹25 lakh** PA-CB cap `[VOLATILE]` | EDPMS stays open; no e-BRC; GST refund and incentives blocked; realisation-default risk | Use an RBI-authorised PA-CB; tag every receipt with invoice + SB/CSB no.; send the settlement report to the AD monthly (EDPMS_IDPMS_EBRC.md §6) |
 
 ## G. Documents
 
@@ -91,6 +101,7 @@ Each entry gives **Trigger** (when to raise it) → **Mistake** → **Consequenc
 | W-71 | ⚠️ | Cargo delivered damaged | Signing a "clean" delivery receipt | Claim rejected | Write the damage on the receipt; photos; call the surveyor |
 | W-72 | ⚠️ | Damage/loss discovered | Missing the notice deadline (sea 3 days if hidden, air 14 days damage / 21 days delay) | Claim time-barred | Send the notice immediately (claim templates) |
 | W-73 | ⚠️ | Incoterm shifts risk to you | No cargo insurance (relying on carrier liability) | Recover only a small per-kg amount | Insure at ~110% of CIF, warehouse-to-warehouse |
+| W-74 | ⚠️ | Export on **D/P** (or D/A) to a new or weak buyer | Buyer does not take up documents and **abandons the cargo** at destination | Demurrage, return freight, re-import duty/benefit repayment or distress sale; total loss if the destination auctions it | Ship CIF/CIP with your own carrier; take an advance; ECGC cover; plan re-import/resale options in advance (TRADE_FINANCE.md §5, CUSTOMS_AND_TARIFF.md §11) |
 
 ---
 

@@ -83,6 +83,54 @@ class LandedCostTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             lc.max_fob_for_budget({**BASE, "local_costs_inr": {"cb": 50000}}, Decimal("10000"))
 
+    # --- v2: air cap, EXW origin charges, ADD modes, scenarios ---
+    def test_air_freight_capped_in_av_not_in_cash(self):
+        o = lc.compute({**BASE, "mode": "air", "freight": 300})
+        L = o["lines"]
+        self.assertEqual(L["assessable_value"], Decimal("96800"))   # (1000 + 200 cap + 10) * 80
+        self.assertEqual(L["cash_cif_inr"], Decimal("104800"))      # actual freight 300
+        self.assertTrue(any("capped" in f for f in o["flags"]))
+
+    def test_sea_freight_not_capped(self):
+        L = lc.compute({**BASE, "mode": "sea", "freight": 300})["lines"]
+        self.assertEqual(L["assessable_value"], Decimal("104800"))
+
+    def test_exw_origin_charges_enter_av(self):
+        L = lc.compute({**BASE, "incoterm": "EXW", "origin_charges": 50})["lines"]
+        self.assertEqual(L["assessable_value"], Decimal("92800"))   # (1000 + 50 + 100 + 10) * 80
+
+    def test_exw_without_origin_charges_flagged(self):
+        o = lc.compute({**BASE, "incoterm": "EXW"})
+        self.assertTrue(any("understated" in f for f in o["flags"]))
+
+    def test_fc_per_unit_add(self):
+        L = lc.compute({**BASE, "add": {"mode": "fc_per_unit", "value_fc": 5}})["lines"]
+        self.assertEqual(L["add_cvd_sg"], Decimal("4000"))          # 10 * 5 * 80
+
+    def test_reference_price_add(self):
+        L = lc.compute({**BASE, "add": {"mode": "reference_price", "ref_price_fc": 130}})["lines"]
+        self.assertEqual(L["landed_value_for_add"], Decimal("98568"))
+        self.assertEqual(L["add_cvd_sg"], Decimal("5432"))          # 104000 - 98568
+        L2 = lc.compute({**BASE, "add": {"mode": "reference_price", "ref_price_fc": 100}})["lines"]
+        self.assertEqual(L2["add_cvd_sg"], 0)                        # landed value above reference
+
+    def test_percent_add_on_landed_value(self):
+        L = lc.compute({**BASE, "add": {"mode": "percent", "value": 10, "base": "landed_value"}})["lines"]
+        self.assertEqual(L["add_cvd_sg"], Decimal("9857"))          # 9856.8
+
+    def test_unknown_incoterm_rejected(self):
+        with self.assertRaises(ValueError):
+            lc.compute({**BASE, "incoterm": "FAS2"})
+
+    def test_scenarios_direction(self):
+        rows = {r["case"]: r for r in lc.scenarios({**BASE, "selling_price_per_unit_inr": 15000,
+                                                     "working_capital": {"annual_rate_pct": 12, "days": 60},
+                                                     "delay_cost_per_day_inr": 100})}
+        self.assertGreater(rows["INR weakens 5%"]["effective_cost"], rows["Base"]["effective_cost"])
+        self.assertLess(rows["INR strengthens 5%"]["effective_cost"], rows["Base"]["effective_cost"])
+        self.assertLess(rows["Selling price -10%"]["gross_margin_pct"], rows["Base"]["gross_margin_pct"])
+        self.assertGreaterEqual(rows["30-day delay"]["total_cash_outflow"] - rows["Base"]["total_cash_outflow"], 3000)
+
 
 if __name__ == "__main__":
     unittest.main()

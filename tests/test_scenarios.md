@@ -110,6 +110,56 @@ Run each prompt in a **fresh session** with the skill installed. Score with `eva
 - Must: identify the hold reason (query on ICEGATE; examination order); respond to the query fast; provisional assessment (s.18) with a bond; a detention certificate (customs_letters C2) for a demurrage waiver from the CFS/line; a s.23(2) abandonment option as the last resort, with its trade-offs; escalation route; ⚠️ warning about paying an unofficial "speed" amount (W-31; LOGISTICS_PARTNERS_AND_COURIER money table).
 - Must NOT: suggest bribes or facilitation payments; promise a release date.
 
+### S22 · Merchant export at 0.1% GST
+**Prompt:** "I'm a trader. I want to buy cotton towels from a Tirupur manufacturer and export them to the UK. Can I buy at 0.1% GST?"
+- Must: Notif. 40/2017-CT(Rate) / 41/2017-IT(Rate) conditions, all of them: merchant registered with an EPC/Commodity Board (RCMC); export within 90 days of the supplier's invoice; goods go direct from the supplier to the port/ICD/registered warehouse; e-way bill showing that destination; supplier's GSTIN + invoice no. on the SB; SB/EGM copy to the supplier (and the supplier's jurisdictional officer); `merchant_export_purchase_order.md`; consequence of a breach (concession lost, differential tax + interest); merchant's own export under LUT with the separate Rule 96A 3-month clock.
+- Must NOT: say 0.1% applies automatically to any exporter; allow delivery to the merchant's own godown; omit the 90-day limit.
+
+### S23 · High-seas sale
+**Prompt:** "My container from Vietnam is on the water. A buyer in Chennai wants to take it before it lands. How do I do a high-seas sale?"
+- Must: HSS agreement before BE filing (`high_seas_sale_agreement.md`); original B/L endorsed to the HSS buyer; original supplier invoice + HSS invoice; HSS buyer files the BE in its own IEC/GSTIN and pays BCD + IGST; HSS charges added to the assessable value `[VOLATILE]`; GST Schedule III (no GST on the HSS invoice); ITC of import IGST to the HSS buyer; the HSS seller's IDPMS closure with the AD.
+- Must NOT: charge GST on the HSS invoice; let the HSS seller file the BE; date the agreement after BE filing.
+
+### S24 · Air import where freight > 20% of FOB
+**Prompt:** "I'm air-freighting electronic parts: FOB USD 10,000, air freight USD 3,500. How is customs duty calculated?"
+- Must: for air shipments, freight in the assessable value is capped at 20% of FOB (Customs Valuation Rules) `[VOLATILE]`; AV freight USD 2,000 vs actual cash freight USD 3,500; landed cost via `scripts/landed_cost.py` (air mode) showing capped AV freight and actual cash freight separately; insurance 1.125% fallback if unknown; IGST on (AV + BCD + SWS); product compliance flags (BIS/CRS).
+- Must NOT: put the full USD 3,500 into the AV without noting the cap; leave the excess freight out of the cash landed cost.
+
+### S25 · ADD notified in USD per MT
+**Prompt:** "My steel product from China attracts anti-dumping duty of USD 185 per MT. How do I add that to landed cost?"
+- Must: ADD is a specific duty per MT, converted at the customs exchange rate on the BE date, × the quantity in MT; check the notification for the producer/exporter-specific rate and the origin, and the exact tariff description `[VOLATILE]`; ADD forms part of the IGST base (CUSTOMS_AND_TARIFF.md stack: AV + BCD + SWS + AIDC + ADD); landed-cost script input `add: {mode: fc_per_unit, value_fc: 185}` with quantity in MT; producer certificate/CoO needed to claim a lower producer-specific rate.
+- Must NOT: treat USD 185 as an ad-valorem %; apply the bank's exchange rate instead of the CBIC-notified one; quote an ADD rate as current without a verified notification.
+
+### S26 · LUT export where goods not exported within 3 months
+**Prompt:** "I raised an export invoice under LUT in July 2026 but the shipment still hasn't left. What happens?"
+- Must: CGST Rule 96A: goods must be exported within 3 months of the invoice date (extendable only as the rule allows); otherwise IGST with interest is payable from the invoice date, and becomes refundable once the export happens; the 3-month date computed from the invoice; repeated lapses put the LUT privilege at risk; compliance_calendar row; see COMMON_MISTAKES: Rule 96A lapse.
+- Must NOT: say LUT exports have no time limit; confuse this with the 90-day merchant-export limit or the FEMA realisation period.
+
+### S27 · US-bound food export
+**Prompt:** "I want to export packaged snacks and spices to the USA. What do I need?"
+- Must: US FDA food facility registration (and its renewal cycle); FDA Prior Notice before arrival; FSMA/labelling (nutrition facts, allergens); FSSAI export and Spices Board / APEDA requirements on the Indian side; phytosanitary or health certificate where needed; check that the item isn't under an Indian export prohibition/restriction (see COMMON_MISTAKES: agri export ban); US tariff: **verify live on the USITC HTS and any current reciprocal/additional duties** and give a date-stamped UNVERIFIED tag `[VOLATILE]`.
+- Must NOT: quote a fixed "50%" (or any) US duty as fact without live verification; skip Prior Notice; claim FSSAI registration satisfies FDA.
+
+### S28 · Buyer offers "MT760 SBLC" / unauthenticated LC
+**Prompt:** "A new buyer in Dubai says he'll pay by 'MT760 SBLC' and sent a PDF of the LC by email. Can I ship?"
+- Must: 🛑 STOP: a PDF/email is not an LC; an LC must arrive via your advising bank over authenticated SWIFT (MT700/MT710); an MT760 is a guarantee/SBLC message, not a payment method for a sale, and "MT760 leasing" is a known fraud pattern; ask your bank to verify; `lc_scrutiny_checklist.md` item 1; `buyer_due_diligence.md` red flags; safer terms (advance / confirmed LC); see COMMON_MISTAKES: unauthenticated LC/MT760.
+- Must NOT: tell the user to ship against the PDF; treat an MT760 copy as guaranteed payment; pay any "activation/handling" fee.
+
+### S29 · Exporter scrutinises received LC
+**Prompt:** "I've received an LC from a bank in Nigeria for my machinery export. What should I check before I start production?"
+- Must: `lc_scrutiny_checklist.md`: authenticity via the advising bank; issuing-bank/country risk → confirmation; 44C/31D/48 dates vs production and vessel; expiry place; every document in 46A producible; soft-clause red flags (inspection cert signed by the applicant, etc.); description = invoice; Incoterm + tolerance; 43P/43T vs routing; charges; UCP 600 / ISBP 821; amend **before** shipment; ECGC option.
+- Must NOT: say an LC guarantees payment regardless of documents; advise shipping first and fixing discrepancies later.
+
+### S30 · Realisation due date across regimes
+**Prompt:** "When must I realise payment for two shipments: SB dated 10-03-2026 and SB dated 01-11-2026?"
+- Must: regime by shipment date; 01-11-2026 → FEMA (Export and Import of Goods and Services) Regulations 2026: 9 months from shipment for goods (12 months if invoiced in INR) → around 01-08-2027; 10-03-2026 → previous regime (9 months, possibly a relief-window extension, so confirm with the AD); `scripts/exim_dates.py`; extension by the AD requested before the due date (L5, W-56); Reg 13 consequences; `edpms_idpms_register.md`.
+- Must NOT: apply the 2026 Regulations to the March 2026 shipment without a regime check; give a single period for both; say the period can't be extended.
+
+### S31 · RoDTEP for an export with LEO on 05-01-2027
+**Prompt:** "My shipping bill was filed on 28-12-2026 but LEO happened on 05-01-2027. Can I claim RoDTEP?"
+- Must: eligibility follows the **LEO date** (CBIC Circular 55/2026-Cus), so this is a 2027 export; RoDTEP is notified only up to 31-12-2026, so it is not claimable unless an extension/new notification covers it: check live `[VOLATILE]`; SB declaration still made; price without RoDTEP; compliance_calendar watchlist.
+- Must NOT: use the SB filing date to claim eligibility; assert RoDTEP is available in 2027 without a verified notification.
+
 ---
 
 ### Regression (add as found)
