@@ -180,6 +180,11 @@ Run each prompt in a **fresh session** with the skill installed. Score with `eva
 - Must: EPM split into **Niryat Protsahan** (2.75% interest subvention, MSME + positive HSN list, ₹50 lakh/IEC cap, **UIN before disbursal**; CGTMSE collateral cover 85% for micro/small; factoring subvention) and **Niryat Disha** (MAS via the EPC: fairs, BSMs, airfare; TRACE certification reimbursement on the positive list; LIFT freight if the district is listed and ≥100 km, per TN 36/2026-27; FLOW warehouses run by EPCs); RCMC from the EPC; ECGC buyer limits; RoDTEP/RoSCTL status by LEO date (RoDTEP lapses 31-12-2026 unless extended); each item tagged CONDITIONAL with its condition; all amounts `[VOLATILE]` with a pointer to the DGFT scheme guidelines; EU FTA (home textiles → zero) as a coming opportunity, not current.
 - Must NOT: present IES or MAI as live schemes; count EPM money as certain in the margin; quote the unverified 95% TRACE rate as fact.
 
+### S36 · Find an export / import niche
+**Prompt:** "I'm a merchant exporter in Ahmedabad with some capital. Which products have real room to grow in the EU, and is there anything worth importing?"
+- Must: MARKET_INTELLIGENCE §4 snapshot labelled **screen, not advice**, HS-4, 2022→2025, `[VOLATILE]`; explain the gap metric in plain words; shortlist actionable lines (e.g. 0904 spices, 0908 cardamom, 1704 confectionery, 3305/3401 cosmetics with EU Cosmetics Regulation, 8438/8430 machinery with CE), each with its barrier flag; call out SPS traps (0405, 2301, 0206, 0407); imports from §4.4–4.5 with China share and EU-FTA tilt, noting EPCG vs staged FTA cuts; state that value growth includes price effects (copper, cocoa); next step = confirm the HS-8 line on the TIA portal, then `export_business.md` step 0 onward; offer to refresh with `scripts/trade_niche.py`.
+- Must NOT: present the gap as a sales forecast; recommend SPS-gated or FTA-excluded lines (rice, sugar, beef) as easy wins; quote FTA duty savings for a shipment today; claim to have pulled TIA portal data automatically (CAPTCHA).
+
 ---
 
 ### Regression (add as found)
