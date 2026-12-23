@@ -28,6 +28,8 @@ This is the template **and** the live log for the skill. Newest first. After you
 | 2026-12-15 | Health Security se National Security Cess Act 2025 (Act 35 of 2025) / GST comp. cess | Parliament / GST Council | 01-02-2026 | Comp. cess nil for tobacco/pan masala; new cess applies | AMENDED | GST_AND_TAXATION, CUSTOMS_AND_TARIFF, SOURCE_REGISTRY | India Code; GST Council |
 | 2026-12-15 | HS 2028 (WCO) | WCO / CBIC | 01-01-2028 | Next HS edition; tariff re-mapping expected | UPCOMING | HS_CLASSIFICATION, SOURCE_REGISTRY | WCO |
 | 2026-12-15 | India–EU FTA | MoC&I / EU | Not in force | Signing scheduled 16-12-2026; ratification 2027 | — → UPCOMING | SOURCE_REGISTRY, TRADE_AGREEMENTS | Consilium press release 09-12-2026; Business Standard (Tier 4) |
+| 2026-12-23 | India–EU FTA | MoC&I / EU | Signed 16-12-2026 | Not in force; provisional application expected 2027 | UPCOMING → SIGNED, NOT IN FORCE | SOURCE_REGISTRY, TRADE_AGREEMENTS, DESTINATION_MARKETS, INDIA_EU_FTA | PIB explainer 161137 (17-12-2026); EC chapter memo |
+| 2026-12-23 | EPM LIFT | DGFT | TN 36/2026-27 dt 17-11-2026 | Shipments from 17-11-2026 | Widened: all MSME goods except the negative list; 100 km minimum | EXPORT_INCENTIVES | content.dgft.gov.in |
 | 2026-12-15 | RoDTEP continuation | DGFT | to 31-12-2026 | Extended for DTA/AA/SEZ/EOU at 30-09-2026 rates; post-2026 not notified | CURRENT (expiry watch) | EXPORT_INCENTIVES, SOURCE_REGISTRY | Tier-4 reports; DGFT listing not confirmed |
 | 2026-12-15 | India–NZ FTA | MoC&I | 20-10-2026 | Entered into force (NZ MFAT) | UPCOMING → CURRENT | TRADE_AGREEMENTS | mfat.govt.nz |
 | 2026-12-15 | India–UK CETA | MoC&I | 15-07-2026 | Entered into force | UPCOMING → CURRENT | TRADE_AGREEMENTS | PIB PRID 2285085 |

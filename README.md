@@ -39,6 +39,7 @@ templates/documents/ ← fill-in drafts for third parties, indexed by trade phas
                        invoices, POs, LC data sheets, bill of exchange, CoO/CAROTAR sheets, PSI order,
                        VGM, high-seas sale, DO/LOI, bank letters (L1–L10), customs letters (C1–C9), claim notices
 references/GLOSSARY.md ← plain-language meaning + analogy for ~140 trade terms (beginner layer)
+references/INDIA_EU_FTA.md ← India–EU FTA (signed 16-12-2026): staging, origin, non-tariff limits, opportunity map
 scripts/            ← deterministic code: landed_cost, export_cost, exim_dates, doc_check, render_flow, check_freshness
 scripts/examples/flows/ ← steps JSON samples for render_flow (onboarding, sea import, LC export)
 scripts/schema/     ← shared shipment JSON (doc_check input; same facts feed the documents)
