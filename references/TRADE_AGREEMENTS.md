@@ -1,6 +1,6 @@
 # TRADE AGREEMENTS (FTAs/CEPAs/ECTAs)
 
-Status as of **2026-12-15** · Last verified 2026-12-15 (in-force dates against PIB, gov.uk, MFAT, efta.int, DGFT App. 2A; CBIC notification numbers from secondary listings) → also in SOURCE_REGISTRY.md (the register is the source of truth for dates). Preferential rates come from the **CBIC FTA tariff notifications**, not from press releases.
+Status as of **2026-12-23** · Last verified 2026-12-23 (EU FTA row); 2026-12-15 (others) (in-force dates against PIB, gov.uk, MFAT, efta.int, DGFT App. 2A; CBIC notification numbers from secondary listings) → also in SOURCE_REGISTRY.md (the register is the source of truth for dates). Preferential rates come from the **CBIC FTA tariff notifications**, not from press releases.
 
 ## 1. Status
 
@@ -12,7 +12,7 @@ Status as of **2026-12-15** · Last verified 2026-12-15 (in-force dates against 
 | India–Oman CEPA | Oman | CURRENT | 01-06-2026 (PIB, 03-06-2026) | Tariff: Notif. 20/2026-Customs dt 31-05-2026; RoO 48/2026-Cus (NT) *(numbers secondary; verify)* |
 | India–UK CETA | UK | CURRENT | 15-07-2026 (PIB; gov.uk) | Phased tariff cuts; check the staging category for the year. Tariff: Notif. 29/2026-Customs dt 14-07-2026; RoO 62/2026-Cus (NT) *(numbers secondary; verify)* |
 | India–New Zealand FTA | NZ | CURRENT | 20-10-2026 (NZ MFAT) | Tariff: Notif. 32/2026-Customs dt 16-10-2026; RoO 82/2026-Cus (NT); TRQ: DGFT PN 33/2026-27 *(numbers secondary; verify)* |
-| **India–EU FTA** | EU-27 | **UPCOMING**: signing scheduled 16-12-2026 | Not in force. After signing: European Parliament consent + Council conclusion and Indian approval; the Council has also approved **provisional application** once both sides complete internal procedures (no fixed date) | **No preferential duty until CBIC notifies it** |
+| **India–EU FTA** | EU-27 | **SIGNED 16-12-2026 (Brussels), NOT IN FORCE** | Pending: European Parliament consent + Council conclusion, and India's approval. **Provisional application** starts once both sides notify completion (no fixed date; officials say Mar to mid-2027, *secondary*) `[VOLATILE]` | **No preferential duty until it applies and CBIC notifies it.** Self-certified **statement on origin**; EU excludes rice/sugar; India excludes dairy/cereals/poultry/soymeal. Full detail, sector gains and opportunities → **INDIA_EU_FTA.md** |
 | India–ASEAN TIGA (AIFTA) | ASEAN-10 | CURRENT (under review) | 2010 | Review negotiations ongoing `[VOLATILE]` |
 | India–Japan CEPA | Japan | CURRENT | 2011 | |
 | India–Korea CEPA | South Korea | CURRENT (upgrade talks) | 2010 | |
@@ -36,5 +36,5 @@ Status as of **2026-12-15** · Last verified 2026-12-15 (in-force dates against 
 
 ## 3. For Indian exporters
 - Check the **partner country's tariff** for the Indian origin rate (Indian Trade Portal / partner customs site).
-- Apply for a preferential CoO on the **DGFT CoO platform** (designated agencies: EIC, EPCs, chambers per FTA).
+- Apply for a preferential CoO on the **DGFT CoO platform** (designated agencies: EIC, EPCs, chambers per FTA). **Exception: self-certification FTAs.** The India–EU FTA uses an exporter's **statement on origin** (no agency CoO); the procedure is not yet notified (INDIA_EU_FTA.md §5).
 - Keep cost sheets that prove RVC/CTH, because the buyer's customs may verify.

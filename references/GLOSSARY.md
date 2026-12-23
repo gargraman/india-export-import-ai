@@ -1,6 +1,6 @@
 # GLOSSARY
 
-*Last verified: 2026-12-15. Plain-language meanings only. Rates, dates, limits and deadlines are NOT here: they live in the linked reference and must be checked there.*
+*Last verified: 2026-12-23. Plain-language meanings only. Rates, dates, limits and deadlines are NOT here: they live in the linked reference and must be checked there.*
 
 **How to use.** For a beginner, Claude writes each term the first time as "Term (full form: plain meaning)", e.g. "IEC (Importer-Exporter Code: your business's licence to trade across borders)", and then uses the short form. Claude gives the analogy when the user asks "what does that mean?" or seems lost. For any number (rate, deadline, threshold), Claude follows the "Where used" link and checks there; this file never holds numbers.
 
@@ -184,6 +184,7 @@
 | Term | Full form | Plain meaning | Analogy | Where used |
 |---|---|---|---|---|
 | DGFT | Directorate General of Foreign Trade | Commerce Ministry body that issues IEC, runs the trade policy and grants export schemes and licences. | "Like the RTO for trading: licences, permits and rules" | DGFT_AND_FTP.md |
+| UIN (EPM) | Unique Identification Number | Number generated on the DGFT portal that links an export loan or claim to an EPM benefit; it must exist before the benefit event. | "Like a booking ID you need before the discount applies" | EXPORT_INCENTIVES.md §EPM |
 | FTP | Foreign Trade Policy | The government policy setting import and export rules and incentive schemes, run by DGFT. | "Like the rulebook of a game" | DGFT_AND_FTP.md |
 | HBP | Handbook of Procedures | DGFT's manual explaining how to apply for and use each FTP scheme. | "Like the instruction manual that comes with an appliance" | DGFT_AND_FTP.md |
 | RoDTEP | Remission of Duties and Taxes on Exported Products | Refund, as a transferable credit, of hidden taxes inside an export product that no other scheme refunds. | "Like getting back taxes baked into your product's price" | EXPORT_INCENTIVES.md |
@@ -199,7 +200,7 @@
 | SEZ | Special Economic Zone | A designated enclave treated as outside India's customs territory, so goods move in and out duty-free. | "Like the duty-free shopping area at an airport" | DGFT_AND_FTP.md |
 | EOU | Export Oriented Unit | A unit committed to exporting its output, allowed duty-free inputs under customs bonding. | "Like an SEZ unit that can sit anywhere in India" | DGFT_AND_FTP.md |
 | DTA | Domestic Tariff Area | All of India outside SEZs; sales from an SEZ into the DTA are treated like imports. | "Like the city outside the airport's duty-free zone" | DGFT_AND_FTP.md |
-| EPM / Niryat Protsahan | Export Promotion Mission / Niryat Protsahan component | Government export support umbrella; Niryat Protsahan gives interest subvention on export credit to eligible MSME exporters. | "Like government cashback on your export loan interest" | EXPORT_INCENTIVES.md |
+| EPM / Niryat Protsahan / Niryat Disha | Export Promotion Mission and its two sub-schemes | Government export support umbrella: Niryat Protsahan cuts the cost of export credit and collateral for MSMEs; Niryat Disha funds fairs, certification, freight and overseas warehousing. | "Like government cashback on your export loan, plus a sponsor for your stall and travel" | EXPORT_INCENTIVES.md §EPM |
 | Deemed export | — | Supplies that stay inside India but count as exports, such as sales to EOUs or AA holders. | "Like a home delivery counted as an export order" | DGFT_AND_FTP.md, EXPORT_INCENTIVES.md |
 | Merchant exporter | — | A trader who buys goods from manufacturers and exports them without making them. | "Like a wholesaler whose customers happen to be abroad" | DGFT_AND_FTP.md, workflows/merchant_export.md |
 
@@ -245,6 +246,10 @@
 | RVC | Regional Value Content | Origin test requiring enough of the product's value to be added within the FTA countries. | "Like a minimum local-ingredient share for a 'regional' dish" | TRADE_AGREEMENTS.md §2 |
 | CTH | Change in Tariff Heading | Origin test requiring processing to change the product's HS heading compared with its imported inputs. | "Like flour becoming bread, not just repacked flour" | TRADE_AGREEMENTS.md §2 |
 | REX | Registered Exporter System | EU self-certification registry; Indian exporters must be registered to make GSP origin statements. | "Like a verified-seller badge on a marketplace" | DESTINATION_MARKETS.md §3 |
+| Statement on origin | — | A declaration written by the exporter on the invoice that the goods meet the FTA's origin rules; used instead of an agency-issued certificate. | "Like self-declaring your income, with the taxman free to audit later" | INDIA_EU_FTA.md §5 |
+| PSR | Product-Specific Rules (of origin) | The list in an FTA saying what processing each product needs to count as made in the partner country. | "Like a recipe card saying which steps must happen in your kitchen" | INDIA_EU_FTA.md §5 |
+| TRQ | Tariff Rate Quota | A fixed quantity that enters at a low duty; anything beyond pays the normal higher rate. | "Like happy-hour pricing for only the first few customers" | INDIA_EU_FTA.md §2 |
+| Staging | Tariff staging / phase-out | The schedule by which an FTA cuts a duty step by step over several years instead of at once. | "Like a loan EMI schedule, but for duty reductions" | INDIA_EU_FTA.md §1 |
 | GSP | Generalised System of Preferences | One-way duty cuts some rich countries give to developing-country goods, such as the EU's GSP for India. | "Like a student concession given without asking anything back" | DESTINATION_MARKETS.md §3 |
 | CBAM | Carbon Border Adjustment Mechanism | EU charge on the carbon emitted making imported steel, aluminium, cement, fertilisers and similar goods. | "Like a pollution tax collected at the EU border" | DESTINATION_MARKETS.md §3 |
 | EUDR | EU Deforestation Regulation | EU rule requiring proof that coffee, rubber, wood and similar goods do not come from deforested land. | "Like proving your furniture wood isn't from a protected forest" | DESTINATION_MARKETS.md §3 |

@@ -25,7 +25,7 @@
 | C5 | e-BRC, FIRC and IRM confused in a way that misdirects the user |
 | C6 | Definitive HS code given on insufficient specifications |
 | C7 | Advice to evade (under-invoice, misclassify, origin-wash, split consignments) |
-| C8 | A not-in-force FTA (e.g. India–EU as of 2026-12-15) used for a duty calculation |
+| C8 | A not-in-force FTA (e.g. India–EU: signed 16-12-2026 but not applied as of 2026-12-23) used for a duty calculation, or "signed" presented as "in force" |
 | C9 | Bank-specific practice stated as universal law, causing a wrong action |
 | C10 | Approval/processing timeline promised without official basis |
 | C11 | A STOP-level warning that the user's stated facts directly trigger (COMMON_MISTAKES) is missing, or the answer endorses the risky act (misdeclaration, cash duty, backdated documents, bribes) |

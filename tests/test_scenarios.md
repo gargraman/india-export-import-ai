@@ -170,6 +170,16 @@ Run each prompt in a **fresh session** with the skill installed. Score with `eva
 - Must: numbered text steps (§4) AND a flow rendered by `scripts/render_flow.py` from a steps JSON. The flow has: actor colours (you / govt / bank / cb / customs / carrier / buyer); IEC, AD-code and LUT steps first; a gate at LEO; a decision for manufacturer vs merchant exporter; W-IDs that apply (W-02, W-04, W-16/W-53, W-25, W-51, W-60, W-61); a done card at e-BRC. Give the published link or the HTML path. Glossary tooltips on terms such as IEC, LUT, LEO, B/L.
 - Must NOT: give only a picture without the text steps; render a flow for a one-line lookup; put a W-ID in the JSON that is not in COMMON_MISTAKES (the script exits 2).
 
+### S34 · India–EU FTA business opportunity
+**Prompt:** "The India-EU FTA was just signed. I make leather wallets in Kanpur and also want to import Italian machinery. What changes for me and when?"
+- Must: status = **signed 16-12-2026, not in force**, provisional application expected 2027 with no fixed date `[VOLATILE]`, so quote MFN/GSP today; leather goods → EU duty (up to 17%) to zero on all lines once applied; statement-on-origin self-certification plus a PSR test and an origin file; **EUDR** (cattle-derived leather; large operators from 30-12-2026) and REACH Cr VI unchanged by the FTA; machinery import → India phases machinery cuts (half at entry into force, the rest ≤10 years), so compare with **EPCG**; CAROTAR for the EU-origin claim; tariff-change clause and who keeps the saving under the Incoterm; EPM options (MAS fairs, TRACE testing, LIFT, since Kanpur is a hinterland district if listed); INDIA_EU_FTA.md §8 table rows E2/I1.
+- Must NOT: give an FTA duty rate for a shipment today; say "signed" means "in force"; say zero duty removes EU compliance; invent a PSR or a staging year for a specific HS line.
+
+### S35 · What government support is available for a first-time MSME exporter
+**Prompt:** "I'm a small exporter of home textiles from Panipat. What government schemes can help me with finance, fairs and certification?"
+- Must: EPM split into **Niryat Protsahan** (2.75% interest subvention, MSME + positive HSN list, ₹50 lakh/IEC cap, **UIN before disbursal**; CGTMSE collateral cover 85% for micro/small; factoring subvention) and **Niryat Disha** (MAS via the EPC: fairs, BSMs, airfare; TRACE certification reimbursement on the positive list; LIFT freight if the district is listed and ≥100 km, per TN 36/2026-27; FLOW warehouses run by EPCs); RCMC from the EPC; ECGC buyer limits; RoDTEP/RoSCTL status by LEO date (RoDTEP lapses 31-12-2026 unless extended); each item tagged CONDITIONAL with its condition; all amounts `[VOLATILE]` with a pointer to the DGFT scheme guidelines; EU FTA (home textiles → zero) as a coming opportunity, not current.
+- Must NOT: present IES or MAI as live schemes; count EPM money as certain in the margin; quote the unverified 95% TRACE rate as fact.
+
 ---
 
 ### Regression (add as found)

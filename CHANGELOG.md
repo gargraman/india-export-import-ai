@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.4.0 — 2026-12-23 (India–EU FTA signed; Export Promotion Mission components)
+- **India–EU FTA:** status moved from UPCOMING to **SIGNED 16-12-2026, NOT IN FORCE** in TRADE_AGREEMENTS, DESTINATION_MARKETS, SOURCE_REGISTRY (row + watchlist) and the regulatory change log.
+- New `references/INDIA_EU_FTA.md`, from the PIB explainer 161137 (17-12-2026) and the EC chapter-by-chapter memo:
+  - ratification steps;
+  - headline access both ways, with exclusions (EU: rice, sugar, beef, milk powder; India: dairy, cereals, poultry, soymeal);
+  - EU duty removed by sector for Indian exports, and India's staged cuts for EU goods (chemicals, machinery, wine/spirits, cars TRQ *secondary*);
+  - statement-on-origin self-certification and PSR flexibilities (shrimp and aluminium input quotas, machinery/aerospace transition);
+  - what the FTA does not fix (CBAM, EUDR, REACH, MRLs), plus TBT/SPS procedural gains;
+  - services and mobility;
+  - a 16-row opportunity map (exports, imports, services) with the MUST-check per idea, and a readiness checklist.
+- **EPM:** `EXPORT_INCENTIVES.md` gains §EPM.
+  - Niryat Protsahan: interest subvention, CGTMSE collateral, factoring, e-commerce credit, EXIM Bank risk-sharing.
+  - Niryat Disha: MAS, TRACE, LIFT, FLOW, INSIGHT, GLOBE.
+  - RELIEF, plus a "need → government option" support map.
+  - LIFT terms from **DGFT TN 36/2026-27 (17-11-2026)** read at source; other trade-notice numbers per the FIEO summary (UNVERIFIED on DGFT).
+- **Correction:** the EPM interest-subvention UIN must be generated **before loan disbursal** (TN 33/2025-26 per FIEO). The earlier "within 15 days of disbursement" note is flagged as conflicting. MAI is marked consolidated into EPM-MAS.
+- **Router:** SKILL.md routing rows for the EU FTA opportunity screen and EPM support; description triggers.
+- **Glossary:** statement on origin, PSR, TRQ, staging, EPM, UIN (EPM).
+- **Tests:** scenarios S34 (EU FTA opportunity for a leather maker and machinery importer) and S35 (EPM for an MSME exporter); C8 wording updated.
+
 ## 1.3.0 — 2026-12-15 (beginner layer: glossary + coloured flow diagrams)
 - **Glossary:** new `references/GLOSSARY.md`. Each trade term and abbreviation gets a full form, a one-line plain meaning, an everyday analogy and a "where used" link to its home reference. Grouped in 9 categories, plus an "easily confused pairs" table (e-BRC vs FIRC vs IRM, demurrage vs detention, D/P vs D/A, FOB vs FCA…). It deliberately holds no rates, dates or limits.
 - **Flow diagrams:** new `scripts/render_flow.py` (stdlib only). It turns a steps JSON into a self-contained, interactive HTML flow:
