@@ -4,6 +4,7 @@
 
 **Visual:** render the steps you give as a coloured flow with `scripts/render_flow.py` (SKILL.md §4 flow rule). Starting point: `scripts/examples/flows/import_sea.json`; change it to the user's facts and triggered W-IDs.
 
+0. **Product selection (if not yet decided).** MARKET_INTELLIGENCE §4.4–4.5: fast-growing import lines, China concentration, and EU-FTA sourcing-tilt candidates (staged cuts; compare with EPCG).
 1. **Readiness gate.** If the user has no IEC or GSTIN or bank, insert the relevant phases from `business_onboarding.md` first. Keep it short.
 2. **Product compliance.** Run `product_compliance.md` (17-step engine). Do not skip this even when the product looks simple.
 3. **Supplier.** Run the due-diligence checklist (`templates/supplier_due_diligence.md`). Order on `templates/documents/purchase_order.md` (compliance, labelling, inspection and CAROTAR clauses); give the supplier `packing_marking_instruction.md`; book `pre_shipment_inspection_order.md` for a new supplier. For China, use the overlay in CHINA_IMPORT_COMPLIANCE §2.
