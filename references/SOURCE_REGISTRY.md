@@ -27,6 +27,8 @@ A lower tier never overrides a higher one. If a Tier-4 summary and the Tier-1 te
 | GST | https://www.gst.gov.in/ | GST registration, LUT (RFD-11), refunds |
 | Gazette of India | https://egazette.gov.in/ | Tier-1 confirmation of any notification |
 | Commerce Ministry | https://www.commerce.gov.in/ | FTA texts and factsheets, trade policy |
+| TIA portal (Commerce, DGCI&S data) | https://trade-analytics.commerce.gov.in/public/de?pg=de | India exports/imports by HS-8, country, port, month (CAPTCHA per query: user runs and exports; MARKET_INTELLIGENCE §1) |
+| UN Comtrade (Tier 2: statistics) | https://comtradeapi.un.org/ | Mirror trade data for niche screening (`scripts/comtrade_pull.py`) |
 | India Trade Connect | https://www.trade.gov.in/ | FTA tariff lookup, export guidance |
 | Indian Trade Portal | https://www.indiantradeportal.in/ | Partner-country tariffs, SPS/TBT |
 | BIS | https://www.bis.gov.in/ | QCOs, ISI/CRS registration |

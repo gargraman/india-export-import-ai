@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.0 — 2026-12-23 (Market intelligence: export and import niche finder)
+- New `references/MARKET_INTELLIGENCE.md`:
+  - data sources (TIA portal: CAPTCHA, user-run; UN Comtrade keyless API; Access2Markets/TARIC; ITC Trade Map) and mirror-data hygiene;
+  - method: EU ratio (20.4% in 2025), untapped-EU gap, India/China share, growth with a $5M base floor, barrier flags (SPS, CBAM, EUDR, GMP/MDR, excise);
+  - 2022→2025 HS-4 snapshot `[VOLATILE]`: big EU gaps, niche EU markets, momentum lines, SPS traps, fast-growing import lines, EU-FTA sourcing-tilt candidates;
+  - caveats and a five-step "screen → decision" path.
+- New scripts `scripts/comtrade_pull.py` and `scripts/trade_niche.py` (stdlib), with offline tests in `tests/test_trade_niche.py`.
+- Router row and §5 script rows in SKILL.md; step 0 (product/market selection) in `export_business.md` and `import_business.md`; TIA portal and Comtrade in SOURCE_REGISTRY; scenario S36.
+
 ## 1.4.0 — 2026-12-23 (India–EU FTA signed; Export Promotion Mission components)
 - **India–EU FTA:** status moved from UPCOMING to **SIGNED 16-12-2026, NOT IN FORCE** in TRADE_AGREEMENTS, DESTINATION_MARKETS, SOURCE_REGISTRY (row + watchlist) and the regulatory change log.
 - New `references/INDIA_EU_FTA.md`, from the PIB explainer 161137 (17-12-2026) and the EC chapter-by-chapter memo:

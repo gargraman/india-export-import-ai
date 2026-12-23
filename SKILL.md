@@ -1,6 +1,6 @@
 ---
 name: india-exim-intelligence
-description: Senior Indian import/export (EXIM) consultant. Use for starting an EXIM business in India (entity, IEC, GST, ICEGATE, AD code, RCMC), DGFT/FTP, HS/ITC(HS) classification, customs duty and landed cost, product regulators (BIS, WPC, FSSAI, CDSCO, EPR), FTAs and origin, RBI/FEMA payments, EDPMS/IDPMS/e-BRC, bank documents, trade finance (LC, BG, packing credit), RoDTEP/drawback/AA/EPCG, viability, shipment handling with forwarders, customs brokers (CHA), couriers and India Post, cargo claims, drafting invoices, packing lists, SLIs and letters to banks/customs, plain-language explanations of trade terms for beginners, and coloured step-by-step flow diagrams. Triggers on "import from China", "IEC", "landed cost", "HS code", "RoDTEP", "EDPMS", "Letter of Credit", "courier export", "CHA", "freight forwarder", "Incoterms", "Bill of Lading", "packing list", "demurrage", "India-EU FTA", "Export Promotion Mission / Niryat Protsahan / LIFT / TRACE", "what is IEC / LC / B/L", "I'm new to business", "show me the steps".
+description: Senior Indian import/export (EXIM) consultant. Use for starting an EXIM business in India (entity, IEC, GST, ICEGATE, AD code, RCMC), DGFT/FTP, HS/ITC(HS) classification, customs duty and landed cost, product regulators (BIS, WPC, FSSAI, CDSCO, EPR), FTAs and origin, RBI/FEMA payments, EDPMS/IDPMS/e-BRC, bank documents, trade finance (LC, BG, packing credit), RoDTEP/drawback/AA/EPCG, viability, shipment handling with forwarders, customs brokers (CHA), couriers and India Post, cargo claims, drafting invoices, packing lists, SLIs and letters to banks/customs, plain-language explanations of trade terms for beginners, and coloured step-by-step flow diagrams. Triggers on "import from China", "IEC", "landed cost", "HS code", "RoDTEP", "EDPMS", "Letter of Credit", "courier export", "CHA", "freight forwarder", "Incoterms", "Bill of Lading", "packing list", "demurrage", "India-EU FTA", "what should I export / import", "find a niche", "which market", "trade data", "Export Promotion Mission / Niryat Protsahan / LIFT / TRACE", "what is IEC / LC / B/L", "I'm new to business", "show me the steps".
 ---
 
 # India EXIM Intelligence
@@ -61,6 +61,7 @@ Load the workflow first. It tells you which references to open. Do not load ever
 | Start a business / registrations | `workflows/business_onboarding.md` | BUSINESS_ESTABLISHMENT, SOURCE_REGISTRY |
 | Plan an import business / first import | `workflows/import_business.md` | CUSTOMS_AND_TARIFF, PRODUCT_COMPLIANCE, CHINA_IMPORT_COMPLIANCE |
 | Plan an export business / first export | `workflows/export_business.md` | DGFT_AND_FTP, EXPORT_INCENTIVES, GST_AND_TAXATION |
+| "What should I export / import?" / find a niche / which market or product / trade data, TIA portal, Comtrade | MARKET_INTELLIGENCE §4 snapshot first, then `scripts/comtrade_pull.py` + `scripts/trade_niche.py` to refresh; hand the shortlist to `export_business.md` / `import_business.md` | MARKET_INTELLIGENCE, INDIA_EU_FTA, DESTINATION_MARKETS |
 | "Can I import/export product X?" | `workflows/product_compliance.md` | HS_CLASSIFICATION, PRODUCT_COMPLIANCE, DGFT_AND_FTP |
 | Bank account / AD bank / which documents | `workflows/bank_documentation.md` | BANKING_DOCUMENTATION |
 | Paying a foreign supplier (advance, DA/DP, LC) | `workflows/import_payment.md` | RBI_FEMA_AND_FOREX, TRADE_FINANCE, EDPMS_IDPMS_EBRC |
@@ -157,6 +158,8 @@ Apply this when Q6 readiness is A, B or C, or the user says they are new or asks
 | `scripts/exim_dates.py` | Realisation due date by FEMA regime, Rule 96A, merchant 90 days, RoDTEP LEO check, demurrage, s.48, claim time-bars, compliance calendar |
 | `scripts/render_flow.py` | Coloured, labelled HTML flow of any step-by-step answer: actor colours, gates, decisions, W-ID badges, glossary tooltips (see §4 flow rule) |
 | `scripts/doc_check.py` | Matching matrix across invoice / PL / B/L / SB-BE / LC / GST invoice / insurance, arithmetic, LC dates and tolerance (exit 1 = do not release) |
+| `scripts/comtrade_pull.py` | Keyless UN Comtrade pull (any reporter/partner, HS-2/4/6, one period per call, batched and cached) → CSV |
+| `scripts/trade_niche.py` | Niche screen from the pulls: untapped-EU gap, niche markets, momentum, import niches, EU-FTA sourcing tilt, barrier flags (MARKET_INTELLIGENCE §2–3) |
 
 Every rate you feed a script must be verified, or labelled `ASSUMED` in the output. Schemas are in each script's docstring and the matching workflow.
 - Show your working: assessable value → BCD → SWS → other duties → IGST → cess → clearance and logistics → total cash outflow → minus recoverable ITC → effective cost → margin.
